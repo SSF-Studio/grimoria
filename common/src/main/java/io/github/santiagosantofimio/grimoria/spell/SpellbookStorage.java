@@ -1,5 +1,6 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
+import io.github.santiagosantofimio.grimoria.school.School;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -24,6 +25,7 @@ public final class SpellbookStorage extends SavedData {
     private static final String LEARNED = "learned";
     private static final String USES = "uses";
     private static final String GUIDE = "guide";
+    private static final String SCHOOL = "school";
 
     private final Map<UUID, Book> books = new HashMap<>();
 
@@ -31,6 +33,7 @@ public final class SpellbookStorage extends SavedData {
         private final Set<String> learned = new HashSet<>();
         private final Map<String, Integer> uses = new HashMap<>();
         private boolean guideGiven;
+        private String school = "";
     }
 
     public static SpellbookStorage get(ServerLevel level) {
@@ -60,6 +63,21 @@ public final class SpellbookStorage extends SavedData {
             setDirty();
         }
         return removed;
+    }
+
+    public School school(ServerPlayer player) {
+        return School.byId(book(player.getUUID()).school);
+    }
+
+    public boolean setSchool(ServerPlayer player, School school) {
+        String id = school == School.NONE ? "" : school.id();
+        Book book = book(player.getUUID());
+        if (book.school.equals(id)) {
+            return false;
+        }
+        book.school = id;
+        setDirty();
+        return true;
     }
 
     public boolean claimGuide(ServerPlayer player) {
@@ -98,6 +116,7 @@ public final class SpellbookStorage extends SavedData {
                 book.learned.add(learned.getString(j));
             }
             book.guideGiven = entry.getBoolean(GUIDE);
+            book.school = entry.getString(SCHOOL);
             CompoundTag uses = entry.getCompound(USES);
             for (String key : uses.getAllKeys()) {
                 book.uses.put(key, uses.getInt(key));
@@ -119,6 +138,7 @@ public final class SpellbookStorage extends SavedData {
             book.uses.forEach(uses::putInt);
             entry.put(USES, uses);
             entry.putBoolean(GUIDE, book.guideGiven);
+            entry.putString(SCHOOL, book.school);
             players.add(entry);
         });
         tag.put(PLAYERS, players);

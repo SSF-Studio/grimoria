@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "grimoria:ether_shard"
+        },
+        {
+            "item": "grimoria:arcane_dust"
+        },
+        {
+            "item": "grimoria:arcane_dust"
+        },
+        {
+            "item": "minecraft:blaze_powder"
+        },
+        {
+            "item": "minecraft:blaze_powder"
+        }
+    ],
+    "result": {
+        "id": "grimoria:fire_emblem",
+        "count": 1
+    }
+}

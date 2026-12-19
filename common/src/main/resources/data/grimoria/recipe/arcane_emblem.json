@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "grimoria:ether_shard"
+        },
+        {
+            "item": "grimoria:arcane_dust"
+        },
+        {
+            "item": "grimoria:arcane_dust"
+        },
+        {
+            "item": "minecraft:amethyst_shard"
+        },
+        {
+            "item": "minecraft:amethyst_shard"
+        }
+    ],
+    "result": {
+        "id": "grimoria:arcane_emblem",
+        "count": 1
+    }
+}
