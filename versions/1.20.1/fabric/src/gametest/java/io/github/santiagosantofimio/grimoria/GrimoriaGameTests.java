@@ -195,4 +195,114 @@ public class GrimoriaGameTests implements FabricGameTest {
     public static void dawnRitualSkipsTheNight(GameTestHelper helper) {
         GrimoriaScenarios.dawnRitualSkipsTheNight(helper);
     }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void emberBurstHitsEveryoneInTheBlast(GameTestHelper helper) {
+        GrimoriaScenarios.emberBurstHitsEveryoneInTheBlast(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void emberBurstBlastsASurface(GameTestHelper helper) {
+        GrimoriaScenarios.emberBurstBlastsASurface(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void iceLanceChillsAndSlows(GameTestHelper helper) {
+        GrimoriaScenarios.iceLanceChillsAndSlows(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void arcanePulseHurtsAndRevealsNearbyFoes(GameTestHelper helper) {
+        GrimoriaScenarios.arcanePulseHurtsAndRevealsNearbyFoes(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void arcanePulseNeedsFoes(GameTestHelper helper) {
+        GrimoriaScenarios.arcanePulseNeedsFoes(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void hexMarkAmplifiesTheNextHit(GameTestHelper helper) {
+        GrimoriaScenarios.hexMarkAmplifiesTheNextHit(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void conductionBoostsChainLightning(GameTestHelper helper) {
+        GrimoriaScenarios.conductionBoostsChainLightning(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void conductionExtendsTheChain(GameTestHelper helper) {
+        GrimoriaScenarios.conductionExtendsTheChain(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void fusionMeltsChilledTargets(GameTestHelper helper) {
+        GrimoriaScenarios.fusionMeltsChilledTargets(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void thermalShockPunishesBurningTargets(GameTestHelper helper) {
+        GrimoriaScenarios.thermalShockPunishesBurningTargets(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void shatterBreaksChilledTargets(GameTestHelper helper) {
+        GrimoriaScenarios.shatterBreaksChilledTargets(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void detonationConsumesTheMark(GameTestHelper helper) {
+        GrimoriaScenarios.detonationConsumesTheMark(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void combosExpire(GameTestHelper helper) {
+        GrimoriaScenarios.combosExpire(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void emblemChoosesSchoolAndIsConsumed(GameTestHelper helper) {
+        GrimoriaScenarios.emblemChoosesSchoolAndIsConsumed(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void emblemOfTheSameSchoolIsKept(GameTestHelper helper) {
+        GrimoriaScenarios.emblemOfTheSameSchoolIsKept(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void fireSchoolBoostsFireSpells(GameTestHelper helper) {
+        GrimoriaScenarios.fireSchoolBoostsFireSpells(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void schoolsLeaveOtherSpellsAlone(GameTestHelper helper) {
+        GrimoriaScenarios.schoolsLeaveOtherSpellsAlone(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void frostSchoolShortensCooldowns(GameTestHelper helper) {
+        GrimoriaScenarios.frostSchoolShortensCooldowns(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void arcaneSchoolRegeneratesFaster(GameTestHelper helper) {
+        GrimoriaScenarios.arcaneSchoolRegeneratesFaster(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void arcaneSchoolReachesFarther(GameTestHelper helper) {
+        GrimoriaScenarios.arcaneSchoolReachesFarther(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void schoolCommandChangesSchool(GameTestHelper helper) {
+        GrimoriaScenarios.schoolCommandChangesSchool(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void schoolIsSaved(GameTestHelper helper) {
+        GrimoriaScenarios.schoolIsSaved(helper);
+    }
 }

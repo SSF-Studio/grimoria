@@ -47,7 +47,7 @@ public final class FireDartSpell extends Spell {
             return;
         }
         LivingEntity living = (LivingEntity) target;
-        living.hurt(level.damageSources().indirectMagic(caster, caster), (float) power);
+        Combos.strike(caster, level, living, (float) power, Element.FIRE);
         living.setSecondsOnFire((int) BURN_SECONDS);
     }
 

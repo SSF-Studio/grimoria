@@ -1,7 +1,16 @@
 package io.github.santiagosantofimio.grimoria;
 
-import io.github.santiagosantofimio.grimoria.block.PedestalBlockEntity;
 import io.github.santiagosantofimio.grimoria.item.CoreType;
+import io.github.santiagosantofimio.grimoria.item.WandTier;
+import io.github.santiagosantofimio.grimoria.school.School;
+import io.github.santiagosantofimio.grimoria.spell.Combos;
+import io.github.santiagosantofimio.grimoria.spell.Element;
+import io.github.santiagosantofimio.grimoria.spell.SpellCaster;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import io.github.santiagosantofimio.grimoria.block.PedestalBlockEntity;
 import io.github.santiagosantofimio.grimoria.item.MageArmorItem;
 import io.github.santiagosantofimio.grimoria.ritual.Rituals;
 import net.minecraft.world.item.Items;
@@ -346,7 +355,7 @@ public final class GrimoriaScenarios {
             helper.assertTrue(helper.getLevel().getServer().getLootData().getLootTable(Constants.id(table)) != LootTable.EMPTY, "missing loot table " + table);
         }
         long recipes = helper.getLevel().getRecipeManager().getRecipeIds().filter(id -> id.getNamespace().equals(Constants.MOD_ID)).count();
-        helper.assertTrue(recipes == 42, "expected 42 recipes, got " + recipes);
+        helper.assertTrue(recipes == 49, "expected 49 recipes, got " + recipes);
         helper.succeed();
     }
 
@@ -532,5 +541,252 @@ public final class GrimoriaScenarios {
             helper.assertTrue(time < 200L, "it is dawn, got " + time);
             helper.succeed();
         });
+    }
+
+    private static Zombie zombie(GameTestHelper helper, int x, int z) {
+        return helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(x, 2, z));
+    }
+
+    private static boolean near(double actual, double expected) {
+        return Math.abs(actual - expected) < 0.3;
+    }
+
+    public static void emberBurstHitsEveryoneInTheBlast(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "ember_burst");
+        Zombie aimed = zombie(helper, 4, 6);
+        Zombie beside = zombie(helper, 6, 6);
+        Zombie far = zombie(helper, 8, 6);
+        cast(helper, player);
+        helper.assertTrue(near(aimed.getMaxHealth() - aimed.getHealth(), 5.0), "aimed zombie takes 5");
+        helper.assertTrue(near(beside.getMaxHealth() - beside.getHealth(), 5.0), "neighbour takes 5");
+        helper.assertTrue(aimed.getRemainingFireTicks() > 0 && beside.getRemainingFireTicks() > 0, "both burn");
+        helper.assertTrue(far.getHealth() == far.getMaxHealth(), "distant zombie is untouched");
+        helper.assertTrue(near(mana(helper, player), 78.0), "ember burst costs 22");
+        helper.succeed();
+    }
+
+    public static void emberBurstBlastsASurface(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "ember_burst");
+        helper.setBlock(new BlockPos(4, 3, 6), Blocks.STONE);
+        Zombie beside = zombie(helper, 5, 6);
+        cast(helper, player);
+        helper.assertTrue(near(beside.getMaxHealth() - beside.getHealth(), 5.0), "blast at the stone reaches the neighbour");
+        helper.assertTrue(helper.getBlockState(new BlockPos(4, 3, 6)).is(Blocks.STONE), "the blast breaks no blocks");
+        helper.assertTrue(near(mana(helper, player), 78.0), "ember burst costs 22");
+        helper.succeed();
+    }
+
+    public static void iceLanceChillsAndSlows(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "ice_lance");
+        Zombie zombie = zombie(helper, 4, 6);
+        cast(helper, player);
+        helper.assertTrue(near(zombie.getMaxHealth() - zombie.getHealth(), 7.0), "ice lance deals 7");
+        helper.assertTrue(Combos.isChilled(zombie), "target is chilled");
+        helper.assertTrue(zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "target is slowed");
+        helper.assertTrue(near(mana(helper, player), 80.0), "ice lance costs 20");
+        helper.succeed();
+    }
+
+    public static void arcanePulseHurtsAndRevealsNearbyFoes(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "arcane_pulse");
+        Zombie close = zombie(helper, 4, 4);
+        Zombie far = zombie(helper, 4, 10);
+        cast(helper, player);
+        helper.assertTrue(near(close.getMaxHealth() - close.getHealth(), 4.0), "pulse deals 4");
+        helper.assertTrue(close.hasEffect(MobEffects.GLOWING), "target glows");
+        helper.assertTrue(far.getHealth() == far.getMaxHealth(), "foe outside the radius is untouched");
+        helper.assertTrue(near(mana(helper, player), 82.0), "pulse costs 18");
+        helper.succeed();
+    }
+
+    public static void arcanePulseNeedsFoes(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "arcane_pulse");
+        cast(helper, player);
+        helper.assertTrue(near(mana(helper, player), ManaPool.DEFAULT_MAX), "no mana spent without foes");
+        helper.succeed();
+    }
+
+    public static void hexMarkAmplifiesTheNextHit(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "hex_mark");
+        Zombie zombie = zombie(helper, 4, 6);
+        cast(helper, player);
+        helper.assertTrue(Combos.isMarked(zombie), "target is marked");
+        helper.assertTrue(zombie.getHealth() == zombie.getMaxHealth(), "the mark itself does no damage");
+        helper.assertTrue(near(mana(helper, player), 86.0), "hex mark costs 14");
+        float dealt = Combos.strike(player, helper.getLevel(), zombie, 6.0F, Element.ARCANE);
+        helper.assertTrue(near(dealt, 8.1), "marked target takes 35 percent more, got " + dealt);
+        helper.assertTrue(!Combos.isMarked(zombie), "the mark is consumed");
+        helper.succeed();
+    }
+
+    public static void conductionBoostsChainLightning(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "chain_lightning");
+        Zombie zombie = zombie(helper, 4, 6);
+        Combos.chill(zombie, 100);
+        cast(helper, player);
+        helper.assertTrue(near(zombie.getMaxHealth() - zombie.getHealth(), 9.6), "chilled target takes 60 percent more, got " + (zombie.getMaxHealth() - zombie.getHealth()));
+        helper.succeed();
+    }
+
+    public static void conductionExtendsTheChain(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "chain_lightning");
+        Zombie first = zombie(helper, 4, 3);
+        List<Zombie> chain = List.of(zombie(helper, 4, 5), zombie(helper, 5, 5), zombie(helper, 3, 5), zombie(helper, 4, 6), zombie(helper, 5, 6));
+        Combos.chill(first, 100);
+        cast(helper, player);
+        long struck = chain.stream().filter(zombie -> zombie.getHealth() < zombie.getMaxHealth()).count();
+        helper.assertTrue(struck == 5, "chilled first target extends the chain by 2: expected 5 more struck, got " + struck);
+        helper.succeed();
+    }
+
+    public static void fusionMeltsChilledTargets(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "fire_dart");
+        Zombie zombie = zombie(helper, 4, 6);
+        Combos.chill(zombie, 100);
+        cast(helper, player);
+        helper.assertTrue(near(zombie.getMaxHealth() - zombie.getHealth(), 8.4), "fire on a chilled target deals 40 percent more");
+        helper.assertTrue(!Combos.isChilled(zombie), "fusion consumes the chill");
+        helper.succeed();
+    }
+
+    public static void thermalShockPunishesBurningTargets(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        Zombie zombie = zombie(helper, 4, 6);
+        zombie.setRemainingFireTicks(100);
+        float dealt = Combos.strike(player, helper.getLevel(), zombie, 5.0F, Element.FROST);
+        helper.assertTrue(near(dealt, 7.0), "frost on a burning target deals 40 percent more, got " + dealt);
+        helper.assertTrue(!zombie.isOnFire(), "the fire goes out");
+        helper.succeed();
+    }
+
+    public static void shatterBreaksChilledTargets(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "ice_lance");
+        Zombie zombie = zombie(helper, 4, 6);
+        Combos.chill(zombie, 100);
+        cast(helper, player);
+        helper.assertTrue(near(zombie.getMaxHealth() - zombie.getHealth(), 9.1), "frost on a chilled target deals 30 percent more");
+        helper.assertTrue(Combos.isChilled(zombie), "the lance chills again after shattering");
+        helper.succeed();
+    }
+
+    public static void detonationConsumesTheMark(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "fire_dart");
+        Zombie zombie = zombie(helper, 4, 6);
+        Combos.mark(zombie, 100);
+        cast(helper, player);
+        helper.assertTrue(near(zombie.getMaxHealth() - zombie.getHealth(), 8.1), "marked target takes 35 percent more");
+        helper.assertTrue(!Combos.isMarked(zombie), "the mark is spent");
+        helper.succeed();
+    }
+
+    public static void combosExpire(GameTestHelper helper) {
+        Zombie zombie = zombie(helper, 4, 6);
+        Combos.chill(zombie, 10);
+        Combos.mark(zombie, 10);
+        helper.assertTrue(Combos.isChilled(zombie) && Combos.isMarked(zombie), "active right away");
+        helper.runAfterDelay(15, () -> {
+            helper.assertTrue(!Combos.isChilled(zombie) && !Combos.isMarked(zombie), "both wear off");
+            helper.succeed();
+        });
+    }
+
+    public static void emblemChoosesSchoolAndIsConsumed(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        player.getAbilities().instabuild = false;
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModContent.FIRE_EMBLEM.get()));
+        cast(helper, player);
+        helper.assertTrue(SpellbookStorage.get(helper.getLevel()).school(player) == School.FIRE, "school is fire");
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "emblem is consumed");
+        helper.succeed();
+    }
+
+    public static void emblemOfTheSameSchoolIsKept(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        SpellbookStorage.get(helper.getLevel()).setSchool(player, School.FROST);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModContent.FROST_EMBLEM.get()));
+        cast(helper, player);
+        helper.assertTrue(player.getMainHandItem().getCount() == 1, "emblem is kept");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModContent.ARCANE_EMBLEM.get()));
+        cast(helper, player);
+        helper.assertTrue(SpellbookStorage.get(helper.getLevel()).school(player) == School.ARCANE, "another emblem changes the school");
+        helper.succeed();
+    }
+
+    public static void fireSchoolBoostsFireSpells(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "fire_dart");
+        SpellbookStorage.get(helper.getLevel()).setSchool(player, School.FIRE);
+        Zombie zombie = zombie(helper, 4, 6);
+        cast(helper, player);
+        helper.assertTrue(near(zombie.getMaxHealth() - zombie.getHealth(), 7.2), "fire school adds 20 percent power");
+        helper.assertTrue(near(mana(helper, player), 89.2), "fire school cuts the cost by 10 percent");
+        helper.succeed();
+    }
+
+    public static void schoolsLeaveOtherSpellsAlone(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "remedy");
+        SpellbookStorage.get(helper.getLevel()).setSchool(player, School.FIRE);
+        player.setHealth(6.0F);
+        cast(helper, player);
+        helper.assertTrue(near(mana(helper, player), 80.0), "a spell of another school keeps its normal cost");
+        helper.assertTrue(player.getHealth() > 13.5F && player.getHealth() < 14.5F, "and its normal power");
+        helper.succeed();
+    }
+
+    public static void frostSchoolShortensCooldowns(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        SpellbookStorage book = SpellbookStorage.get(helper.getLevel());
+        book.learn(player, "ice_lance");
+        zombie(helper, 4, 6);
+        Spell lance = Spells.byId("ice_lance").orElseThrow();
+        int plain = SpellCaster.tryCast(player, helper.getLevel(), lance, WandTier.APPRENTICE, CoreType.NONE);
+        book.setSchool(player, School.FROST);
+        int trained = SpellCaster.tryCast(player, helper.getLevel(), lance, WandTier.APPRENTICE, CoreType.NONE);
+        helper.assertTrue(plain == 40, "plain cooldown is 40, got " + plain);
+        helper.assertTrue(trained == 34, "frost school cooldown is 34, got " + trained);
+        helper.succeed();
+    }
+
+    public static void arcaneSchoolRegeneratesFaster(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        double plain = ManaStorage.get(helper.getLevel()).poolOf(player).regenPerTick();
+        SpellbookStorage.get(helper.getLevel()).setSchool(player, School.ARCANE);
+        double trained = ManaStorage.get(helper.getLevel()).poolOf(player).regenPerTick();
+        helper.assertTrue(near(plain, 0.1) && near(trained, 0.12) && trained > plain, "regen goes from " + plain + " to " + trained);
+        helper.succeed();
+    }
+
+    public static void arcaneSchoolReachesFarther(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "arcane_pulse");
+        Zombie edge = zombie(helper, 4, 9);
+        SpellbookStorage.get(helper.getLevel()).setSchool(player, School.ARCANE);
+        cast(helper, player);
+        helper.assertTrue(edge.getHealth() < edge.getMaxHealth(), "arcane school stretches the pulse from 7 to 8.4 blocks");
+        helper.succeed();
+    }
+
+    public static void schoolCommandChangesSchool(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        helper.getLevel().getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(2), "grimoria school @s frost");
+        helper.assertTrue(SpellbookStorage.get(helper.getLevel()).school(player) == School.FROST, "command sets frost");
+        helper.getLevel().getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(2), "grimoria school @s none");
+        helper.assertTrue(SpellbookStorage.get(helper.getLevel()).school(player) == School.NONE, "command clears the school");
+        helper.succeed();
+    }
+
+    public static void schoolIsSaved(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        SpellbookStorage book = SpellbookStorage.get(helper.getLevel());
+        book.setSchool(player, School.FROST);
+        CompoundTag saved = book.save(new CompoundTag());
+        ListTag players = saved.getList("players", Tag.TAG_COMPOUND);
+        boolean found = false;
+        for (int i = 0; i < players.size(); i++) {
+            CompoundTag entry = players.getCompound(i);
+            if (NbtUtils.loadUUID(entry.get("id")).equals(player.getUUID())) {
+                found = entry.getString("school").equals("frost");
+            }
+        }
+        helper.assertTrue(found, "the school is written to the save data");
+        helper.succeed();
     }
 }

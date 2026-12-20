@@ -11,9 +11,11 @@ import io.github.santiagosantofimio.grimoria.item.GrimoireItem;
 import io.github.santiagosantofimio.grimoria.item.LoreItem;
 import io.github.santiagosantofimio.grimoria.item.MageArmorItem;
 import io.github.santiagosantofimio.grimoria.item.MageArmorMaterial;
+import io.github.santiagosantofimio.grimoria.item.SchoolEmblemItem;
 import io.github.santiagosantofimio.grimoria.item.WandItem;
 import io.github.santiagosantofimio.grimoria.item.WandTier;
 import io.github.santiagosantofimio.grimoria.platform.Services;
+import io.github.santiagosantofimio.grimoria.school.School;
 import io.github.santiagosantofimio.grimoria.recipe.TomeRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
@@ -86,6 +88,9 @@ public final class ModContent {
     public static final Supplier<Item> CRYSTAL_CORE = core(CoreType.CRYSTAL);
     public static final Supplier<Item> WIND_CORE = core(CoreType.WIND);
     public static final Supplier<Item> TIME_CORE = core(CoreType.TIME);
+    public static final Supplier<Item> FIRE_EMBLEM = emblem(School.FIRE);
+    public static final Supplier<Item> FROST_EMBLEM = emblem(School.FROST);
+    public static final Supplier<Item> ARCANE_EMBLEM = emblem(School.ARCANE);
 
     public static final Supplier<Item> MAGE_HOOD = robe("mage_hood", ArmorItem.Type.HELMET);
     public static final Supplier<Item> MAGE_ROBE = robe("mage_robe", ArmorItem.Type.CHESTPLATE);
@@ -125,6 +130,10 @@ public final class ModContent {
         Supplier<Item> item = Services.REGISTRAR.register(BuiltInRegistries.ITEM, Constants.id(name), factory);
         TAB_ITEMS.add(item);
         return item;
+    }
+
+    private static Supplier<Item> emblem(School school) {
+        return item(school.id() + "_emblem", () -> new SchoolEmblemItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), school));
     }
 
     private static Supplier<Item> core(CoreType type) {
