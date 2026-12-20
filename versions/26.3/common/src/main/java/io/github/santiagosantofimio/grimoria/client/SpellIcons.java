@@ -11,6 +11,6 @@ public final class SpellIcons {
     }
 
     public static void draw(GuiGraphicsExtractor graphics, Spell spell, int x, int y) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Constants.id("textures/gui/spell/" + spell.id() + ".png"), x, y, 0.0F, 0.0F, 16, 16, 16, 16);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, Constants.id("textures/gui/spell/" + spell.id() + ".png"), x, y, 0.0F, 0.0F, 16, 16, 32, 32, 32, 32);
     }
 }

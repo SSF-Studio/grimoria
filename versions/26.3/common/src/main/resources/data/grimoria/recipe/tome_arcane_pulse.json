@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        "minecraft:book",
+        "grimoria:arcane_dust",
+        "grimoria:arcane_dust",
+        "minecraft:amethyst_shard"
+    ],
+    "result": {
+        "id": "grimoria:spell_tome",
+        "count": 1,
+        "components": {
+            "grimoria:tome_spell": "arcane_pulse"
+        }
+    }
+}

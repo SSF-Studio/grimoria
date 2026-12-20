@@ -7,6 +7,7 @@ import io.github.santiagosantofimio.grimoria.mana.MageGear;
 import io.github.santiagosantofimio.grimoria.mana.ManaPool;
 import io.github.santiagosantofimio.grimoria.mana.ManaStorage;
 import io.github.santiagosantofimio.grimoria.mana.ManaSync;
+import io.github.santiagosantofimio.grimoria.school.School;
 import io.github.santiagosantofimio.grimoria.Feedback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +20,14 @@ public final class SpellCaster {
     private SpellCaster() {
     }
 
+    public static School.Modifiers schoolModifiers(SpellbookStorage book, ServerPlayer player, Spell spell) {
+        School school = book.school(player);
+        if (school == School.NONE || school != spell.school()) {
+            return School.Modifiers.NEUTRAL;
+        }
+        return GrimoriaConfig.get().school(school);
+    }
+
     public static int tryCast(ServerPlayer player, ServerLevel level, Spell spell, WandTier tier, CoreType core) {
         SpellbookStorage book = SpellbookStorage.get(level);
         if (!book.isLearned(player, spell.id())) {
@@ -26,17 +35,18 @@ public final class SpellCaster {
             return FAILED;
         }
         CoreType.Stats modifiers = GrimoriaConfig.get().core(core);
+        School.Modifiers school = schoolModifiers(book, player, spell);
         SpellStats base = spell.stats();
-        SpellStats stats = new SpellStats(base.manaCost(), base.cooldownTicks(), base.power(), base.range() * modifiers.range());
+        SpellStats stats = new SpellStats(base.manaCost(), base.cooldownTicks(), base.power(), base.range() * modifiers.range() * school.range());
         int masteryLevel = book.level(player, spell.id());
-        double cost = stats.manaCost() * tier.costMultiplier() * Mastery.costMultiplier(masteryLevel) * MageGear.costMultiplier(player) * modifiers.cost();
+        double cost = stats.manaCost() * tier.costMultiplier() * Mastery.costMultiplier(masteryLevel) * MageGear.costMultiplier(player) * modifiers.cost() * school.cost();
         ManaPool pool = ManaStorage.get(level).poolOf(player);
         if (pool.mana() < cost) {
             Feedback.fail(player, Component.translatable("message.grimoria.no_mana", spell.coloredName(), (int) Math.ceil(cost), (int) pool.mana()));
             ManaSync.send(player, pool);
             return FAILED;
         }
-        double power = stats.power() * tier.powerMultiplier() * Mastery.powerMultiplier(masteryLevel) * modifiers.power();
+        double power = stats.power() * tier.powerMultiplier() * Mastery.powerMultiplier(masteryLevel) * modifiers.power() * school.power();
         CastResult result = spell.cast(player, level, power, stats);
         if (result == CastResult.NO_EFFECT) {
             Feedback.fail(player, Component.translatable("message.grimoria.no_effect." + spell.id(), spell.coloredName()));
@@ -49,6 +59,6 @@ public final class SpellCaster {
             Feedback.celebrate(player, Component.translatable("message.grimoria.mastery_up", spell.coloredName(), newLevel));
         }
         ManaSync.send(player, pool);
-        return Math.max(1, (int) Math.round(stats.cooldownTicks() * tier.cooldownMultiplier() * modifiers.cooldown()));
+        return Math.max(1, (int) Math.round(stats.cooldownTicks() * tier.cooldownMultiplier() * modifiers.cooldown() * school.cooldown()));
     }
 }
