@@ -2,7 +2,7 @@
 
 ## Summary
 
-Magic wands, twelve spells, creatures, ruined towers, a boss, rituals and an arcane altar.
+Magic wands, sixteen spells, magic schools, combos, creatures, ruined towers, a boss, rituals and an arcane altar.
 
 ## Description
 
@@ -22,6 +22,10 @@ Grimoria brings magic to your Minecraft world. Mine ether, craft a wand, study s
 - **Feather Step:** Jump high and fall without harm.
 - **Magnet:** Pulls items and experience to you.
 - **Familiar:** Summons a wisp that fights for you.
+- **Ember Burst:** Detonates embers where you aim and burns everything around.
+- **Ice Lance:** A frozen lance that chills its target.
+- **Arcane Pulse:** A shockwave that hurts and reveals nearby foes.
+- **Hex Mark:** Marks a foe so the next spell that hits it lands harder.
 
 Every spell is learned from its own tome, found in structure chests or crafted. Using a spell raises its mastery up to level 3, which makes it stronger and cheaper.
 
@@ -37,6 +41,16 @@ Higher tiers cost less mana, recover faster and hit harder.
 - **Wisp:** A harmless light adrift at night. It drops essence you will want.
 - **Rogue Mage:** Strikes from afar with bolts and frost. Break line of sight, then close in.
 - **Grimoire Warden:** The boss. Use an Arcane Seal on an altar in the open to wake it.
+
+## Schools and combos
+
+Craft an emblem and right-click it to pick a school. Using another emblem switches school.
+
+- **Fire:** More power and cheaper fire spells.
+- **Frost:** More power, cheaper and faster frost spells.
+- **Arcane:** Cheaper, longer-range arcane spells and faster mana regeneration.
+
+Combine spells on the same foe for bonus damage: Conduction, Fusion, Shatter, Thermal Shock and Arcane Detonation. Every number is in `config/grimoria.json`.
 
 ## Rituals and cores
 
@@ -72,7 +86,7 @@ Wand cores change how a wand plays. Swap them at the altar whenever you like.
 2. On Fabric, also install Fabric API.
 3. Drop the jar into the mods folder of your game and of your server. Grimoria must be installed on both.
 
-Available for 26.3, 26.1.2, 1.21.11 and 1.21.1 on Fabric, Forge and NeoForge, and for 1.20.1, 1.18.2 and 1.16.5 on Fabric and Forge.
+Available for 26.4, 26.3, 26.1.2, 1.21.11 and 1.21.1 on Fabric, Forge and NeoForge, and for 1.20.1, 1.18.2 and 1.16.5 on Fabric and Forge.
 
 ## Community
 
@@ -86,7 +100,25 @@ Sharing the mod, reporting bugs and suggesting spells on Discord helps just as m
 
 ## Español
 
-Grimoria trae magia a tu mundo: doce hechizos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas y un jefe. El mod se ve en español si tu juego está en español.
+Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas y un jefe. El mod se ve en español si tu juego está en español.
+
+## Version 1.3.0 changelog
+
+- Magic schools: Fire, Frost and Arcane, chosen with an emblem.
+- Four new spells: Ember Burst, Ice Lance, Arcane Pulse and Hex Mark.
+- Five spell combos: Conduction, Fusion, Shatter, Thermal Shock and Arcane Detonation.
+- New `/grimoria school` command and new `schools` and `combos` config sections.
+- Spell icons are now 32x32, with new art.
+- Support for Minecraft 26.4.
+
+---
+
+- Escuelas de magia: fuego, escarcha y arcano, elegidas con un emblema.
+- Cuatro hechizos nuevos: Estallido de brasas, Lanza de hielo, Pulso arcano y Marca arcana.
+- Cinco combos: Conducción, Fusión, Astillado, Choque térmico y Detonación arcana.
+- Comando `/grimoria school` y secciones `schools` y `combos` en la configuración.
+- Iconos de hechizo a 32x32, con arte nuevo.
+- Compatibilidad con Minecraft 26.4.
 
 ## Version 1.2.0 changelog
 

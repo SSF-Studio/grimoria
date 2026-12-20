@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0
+
+### Nuevo
+
+- Escuelas de magia: fuego, escarcha y arcano. Se elige con un emblema (clic derecho) y se puede cambiar usando otro. Cada escuela mejora los hechizos de su tipo: fuego da más potencia y menor coste, escarcha da potencia, menor coste y menor enfriamiento, y arcano da menor coste, más alcance y más regeneración de maná.
+- Cuatro hechizos nuevos, dieciséis en total: Estallido de brasas (fuego), Lanza de hielo (escarcha), Pulso arcano y Marca arcana (arcano).
+- Combos entre hechizos: Conducción (rayo sobre un enemigo helado), Fusión (fuego sobre un enemigo helado), Astillado (escarcha sobre un enemigo helado), Choque térmico (escarcha sobre un enemigo en llamas) y Detonación arcana (cualquier hechizo sobre un enemigo marcado).
+- Emblemas de fuego, escarcha y arcano, con receta propia.
+- Comando `/grimoria school <jugadores> <escuela|none>`.
+- Recetas y avances para los tomos y emblemas nuevos, y los tomos nuevos aparecen en los cofres.
+- Secciones `schools` y `combos` en la configuración.
+- Compatibilidad con Minecraft 26.4 en Fabric, Forge y NeoForge.
+
+### Cambios
+
+- Los iconos de hechizo pasan a 32×32, con arte nuevo para los cuatro hechizos y los tres emblemas.
+- Los hechizos que no pertenecen a ninguna escuela concreta cuentan como arcanos.
+
 ## 1.2.0
 
 ### Nuevo
