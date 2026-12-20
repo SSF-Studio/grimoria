@@ -10,6 +10,6 @@ public final class SpellIcons {
     }
 
     public static void draw(GuiGraphics graphics, Spell spell, int x, int y) {
-        graphics.blit(Constants.id("textures/gui/spell/" + spell.id() + ".png"), x, y, 0.0F, 0.0F, 16, 16, 16, 16);
+        graphics.blit(Constants.id("textures/gui/spell/" + spell.id() + ".png"), x, y, 16, 16, 0.0F, 0.0F, 32, 32, 32, 32);
     }
 }
