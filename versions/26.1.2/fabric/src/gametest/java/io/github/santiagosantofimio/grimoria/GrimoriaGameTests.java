@@ -194,4 +194,114 @@ public class GrimoriaGameTests {
     public void dawnRitualSkipsTheNight(GameTestHelper helper) {
         GrimoriaScenarios.dawnRitualSkipsTheNight(helper);
     }
+
+    @GameTest
+    public void emberBurstHitsEveryoneInTheBlast(GameTestHelper helper) {
+        GrimoriaScenarios.emberBurstHitsEveryoneInTheBlast(helper);
+    }
+
+    @GameTest
+    public void emberBurstBlastsASurface(GameTestHelper helper) {
+        GrimoriaScenarios.emberBurstBlastsASurface(helper);
+    }
+
+    @GameTest
+    public void iceLanceChillsAndSlows(GameTestHelper helper) {
+        GrimoriaScenarios.iceLanceChillsAndSlows(helper);
+    }
+
+    @GameTest
+    public void arcanePulseHurtsAndRevealsNearbyFoes(GameTestHelper helper) {
+        GrimoriaScenarios.arcanePulseHurtsAndRevealsNearbyFoes(helper);
+    }
+
+    @GameTest
+    public void arcanePulseNeedsFoes(GameTestHelper helper) {
+        GrimoriaScenarios.arcanePulseNeedsFoes(helper);
+    }
+
+    @GameTest
+    public void hexMarkAmplifiesTheNextHit(GameTestHelper helper) {
+        GrimoriaScenarios.hexMarkAmplifiesTheNextHit(helper);
+    }
+
+    @GameTest
+    public void conductionBoostsChainLightning(GameTestHelper helper) {
+        GrimoriaScenarios.conductionBoostsChainLightning(helper);
+    }
+
+    @GameTest
+    public void conductionExtendsTheChain(GameTestHelper helper) {
+        GrimoriaScenarios.conductionExtendsTheChain(helper);
+    }
+
+    @GameTest
+    public void fusionMeltsChilledTargets(GameTestHelper helper) {
+        GrimoriaScenarios.fusionMeltsChilledTargets(helper);
+    }
+
+    @GameTest
+    public void thermalShockPunishesBurningTargets(GameTestHelper helper) {
+        GrimoriaScenarios.thermalShockPunishesBurningTargets(helper);
+    }
+
+    @GameTest
+    public void shatterBreaksChilledTargets(GameTestHelper helper) {
+        GrimoriaScenarios.shatterBreaksChilledTargets(helper);
+    }
+
+    @GameTest
+    public void detonationConsumesTheMark(GameTestHelper helper) {
+        GrimoriaScenarios.detonationConsumesTheMark(helper);
+    }
+
+    @GameTest
+    public void combosExpire(GameTestHelper helper) {
+        GrimoriaScenarios.combosExpire(helper);
+    }
+
+    @GameTest
+    public void emblemChoosesSchoolAndIsConsumed(GameTestHelper helper) {
+        GrimoriaScenarios.emblemChoosesSchoolAndIsConsumed(helper);
+    }
+
+    @GameTest
+    public void emblemOfTheSameSchoolIsKept(GameTestHelper helper) {
+        GrimoriaScenarios.emblemOfTheSameSchoolIsKept(helper);
+    }
+
+    @GameTest
+    public void fireSchoolBoostsFireSpells(GameTestHelper helper) {
+        GrimoriaScenarios.fireSchoolBoostsFireSpells(helper);
+    }
+
+    @GameTest
+    public void schoolsLeaveOtherSpellsAlone(GameTestHelper helper) {
+        GrimoriaScenarios.schoolsLeaveOtherSpellsAlone(helper);
+    }
+
+    @GameTest
+    public void frostSchoolShortensCooldowns(GameTestHelper helper) {
+        GrimoriaScenarios.frostSchoolShortensCooldowns(helper);
+    }
+
+    @GameTest
+    public void arcaneSchoolRegeneratesFaster(GameTestHelper helper) {
+        GrimoriaScenarios.arcaneSchoolRegeneratesFaster(helper);
+    }
+
+    @GameTest
+    public void arcaneSchoolReachesFarther(GameTestHelper helper) {
+        GrimoriaScenarios.arcaneSchoolReachesFarther(helper);
+    }
+
+    @GameTest
+    public void schoolCommandChangesSchool(GameTestHelper helper) {
+        GrimoriaScenarios.schoolCommandChangesSchool(helper);
+    }
+
+    @GameTest
+    public void schoolIsSaved(GameTestHelper helper) {
+        GrimoriaScenarios.schoolIsSaved(helper);
+    }
 }

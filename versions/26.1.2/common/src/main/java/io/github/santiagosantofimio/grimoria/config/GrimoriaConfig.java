@@ -9,6 +9,8 @@ import io.github.santiagosantofimio.grimoria.Constants;
 import io.github.santiagosantofimio.grimoria.item.CoreType;
 import io.github.santiagosantofimio.grimoria.platform.Services;
 import io.github.santiagosantofimio.grimoria.ritual.Ritual;
+import io.github.santiagosantofimio.grimoria.school.School;
+import io.github.santiagosantofimio.grimoria.spell.Combos;
 import io.github.santiagosantofimio.grimoria.spell.SpellStats;
 
 import java.io.IOException;
@@ -37,6 +39,8 @@ public final class GrimoriaConfig {
     private final double upgradedRobeRegen;
     private final JsonObject rituals;
     private final Map<CoreType, CoreType.Stats> cores = new EnumMap<>(CoreType.class);
+    private final Map<School, School.Modifiers> schools = new EnumMap<>(School.class);
+    private final JsonObject combos;
     private final Map<String, SpellStats> spellOverrides = new HashMap<>();
 
     private GrimoriaConfig(JsonObject json) {
@@ -62,6 +66,18 @@ public final class GrimoriaConfig {
                     nonNegative(core.get("range"), fallback.range()),
                     nonNegative(core.get("cooldown"), fallback.cooldown())));
         }
+        JsonObject schoolSettings = object(json, "schools");
+        for (School school : School.REAL) {
+            JsonObject entry = object(schoolSettings, school.id());
+            School.Modifiers fallback = school.defaults();
+            schools.put(school, new School.Modifiers(
+                    nonNegative(entry.get("power"), fallback.power()),
+                    nonNegative(entry.get("cost"), fallback.cost()),
+                    nonNegative(entry.get("cooldown"), fallback.cooldown()),
+                    nonNegative(entry.get("range"), fallback.range()),
+                    nonNegative(entry.get("manaRegenPerTick"), fallback.regenPerTick())));
+        }
+        this.combos = object(json, "combos");
         JsonObject spells = json.getAsJsonObject("spells");
         if (spells != null) {
             for (Map.Entry<String, JsonElement> entry : spells.entrySet()) {
@@ -134,6 +150,26 @@ public final class GrimoriaConfig {
 
     public CoreType.Stats core(CoreType type) {
         return cores.getOrDefault(type, type.defaults());
+    }
+
+    public School.Modifiers school(School school) {
+        return schools.getOrDefault(school, school.defaults());
+    }
+
+    public double comboMultiplier(Combos.Kind kind) {
+        return nonNegative(object(combos, kind.id()).get("multiplier"), kind.defaultMultiplier());
+    }
+
+    public int comboChillTicks() {
+        return (int) nonNegative(combos.get("chillTicks"), Combos.DEFAULT_CHILL_TICKS);
+    }
+
+    public int comboMarkTicks() {
+        return (int) nonNegative(combos.get("markTicks"), Combos.DEFAULT_MARK_TICKS);
+    }
+
+    public int comboExtraTargets() {
+        return (int) nonNegative(object(combos, Combos.Kind.CONDUCTION.id()).get("extraTargets"), Combos.DEFAULT_CONDUCTION_EXTRA_TARGETS);
     }
 
     public double upgradedRobeMana() {
@@ -238,6 +274,29 @@ public final class GrimoriaConfig {
             cores.add(type.id(), core);
         }
         root.add("cores", cores);
+        JsonObject schools = new JsonObject();
+        for (School school : School.REAL) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("power", school.defaults().power());
+            entry.addProperty("cost", school.defaults().cost());
+            entry.addProperty("cooldown", school.defaults().cooldown());
+            entry.addProperty("range", school.defaults().range());
+            entry.addProperty("manaRegenPerTick", school.defaults().regenPerTick());
+            schools.add(school.id(), entry);
+        }
+        root.add("schools", schools);
+        JsonObject combos = new JsonObject();
+        combos.addProperty("chillTicks", Combos.DEFAULT_CHILL_TICKS);
+        combos.addProperty("markTicks", Combos.DEFAULT_MARK_TICKS);
+        for (Combos.Kind kind : Combos.Kind.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("multiplier", kind.defaultMultiplier());
+            if (kind == Combos.Kind.CONDUCTION) {
+                entry.addProperty("extraTargets", Combos.DEFAULT_CONDUCTION_EXTRA_TARGETS);
+            }
+            combos.add(kind.id(), entry);
+        }
+        root.add("combos", combos);
         JsonObject spells = new JsonObject();
         for (SpellDefaults.Entry entry : SpellDefaults.ALL) {
             JsonObject spell = new JsonObject();

@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
 import io.github.santiagosantofimio.grimoria.Constants;
+import io.github.santiagosantofimio.grimoria.school.School;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import com.mojang.serialization.Codec;
@@ -25,6 +26,7 @@ public final class SpellbookStorage extends SavedData {
     private static final String LEARNED = "learned";
     private static final String USES = "uses";
     private static final String GUIDE = "guide";
+    private static final String SCHOOL = "school";
 
     private static final Codec<SpellbookStorage> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Entry.CODEC.listOf().fieldOf(PLAYERS).forGetter(SpellbookStorage::entries)).apply(instance, SpellbookStorage::fromEntries));
@@ -37,6 +39,7 @@ public final class SpellbookStorage extends SavedData {
         private final Set<String> learned = new HashSet<>();
         private final Map<String, Integer> uses = new HashMap<>();
         private boolean guideGiven;
+        private String school = "";
     }
 
     public static SpellbookStorage get(ServerLevel level) {
@@ -68,6 +71,21 @@ public final class SpellbookStorage extends SavedData {
         return removed;
     }
 
+    public School school(ServerPlayer player) {
+        return School.byId(book(player.getUUID()).school);
+    }
+
+    public boolean setSchool(ServerPlayer player, School school) {
+        String id = school == School.NONE ? "" : school.id();
+        Book book = book(player.getUUID());
+        if (book.school.equals(id)) {
+            return false;
+        }
+        book.school = id;
+        setDirty();
+        return true;
+    }
+
     public boolean claimGuide(ServerPlayer player) {
         Book book = book(player.getUUID());
         if (book.guideGiven) {
@@ -95,7 +113,7 @@ public final class SpellbookStorage extends SavedData {
 
     private List<Entry> entries() {
         List<Entry> result = new ArrayList<>();
-        books.forEach((id, book) -> result.add(new Entry(id, new ArrayList<>(book.learned), new HashMap<>(book.uses), book.guideGiven)));
+        books.forEach((id, book) -> result.add(new Entry(id, new ArrayList<>(book.learned), new HashMap<>(book.uses), book.guideGiven, book.school)));
         return result;
     }
 
@@ -106,16 +124,18 @@ public final class SpellbookStorage extends SavedData {
             book.learned.addAll(entry.learned());
             book.uses.putAll(entry.uses());
             book.guideGiven = entry.guide();
+            book.school = entry.school();
         }
         return storage;
     }
 
-    private record Entry(UUID id, List<String> learned, Map<String, Integer> uses, boolean guide) {
+    private record Entry(UUID id, List<String> learned, Map<String, Integer> uses, boolean guide, String school) {
 
         private static final Codec<Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 UUIDUtil.CODEC.fieldOf(ID).forGetter(Entry::id),
                 Codec.STRING.listOf().fieldOf(LEARNED).forGetter(Entry::learned),
                 Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf(USES).forGetter(Entry::uses),
-                Codec.BOOL.optionalFieldOf(GUIDE, false).forGetter(Entry::guide)).apply(instance, Entry::new));
+                Codec.BOOL.optionalFieldOf(GUIDE, false).forGetter(Entry::guide),
+                Codec.STRING.optionalFieldOf(SCHOOL, "").forGetter(Entry::school)).apply(instance, Entry::new));
     }
 }

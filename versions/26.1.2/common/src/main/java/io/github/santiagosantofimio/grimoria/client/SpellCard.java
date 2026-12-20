@@ -14,7 +14,7 @@ import java.util.function.IntConsumer;
 
 final class SpellCard extends AbstractButton {
 
-    static final int SIZE = 24;
+    static final int SIZE = 20;
 
     private final AltarMenu menu;
     private final Spell spell;
@@ -72,10 +72,10 @@ final class SpellCard extends AbstractButton {
         if (order >= 0) {
             graphics.fill(x + 2, y + 2, x + SIZE - 2, y + SIZE - 2, 0x50000000 | spell.color());
         }
-        SpellIcons.draw(graphics, spell, x + 4, y + 4);
+        SpellIcons.draw(graphics, spell, x + 2, y + 2);
         if (!learned) {
             graphics.fill(x + 2, y + 2, x + SIZE - 2, y + SIZE - 2, 0xC81D1235);
-            graphics.text(font, "?", x + 10, y + 8, 0xFF8F7FB0, false);
+            graphics.text(font, "?", x + 8, y + 6, 0xFF8F7FB0, false);
         }
         if (order >= 0) {
             graphics.nextStratum();
