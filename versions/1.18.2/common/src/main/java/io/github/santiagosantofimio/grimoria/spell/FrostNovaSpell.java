@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
 import net.minecraft.world.damagesource.DamageSource;
+import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.config.SpellDefaults;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +31,8 @@ public final class FrostNovaSpell extends Spell {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area, entity -> Targeting.canHarm(caster, entity))) {
             if (target.distanceTo(caster) <= radius) {
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 1));
-                target.hurt(DamageSource.indirectMagic(caster, caster), DAMAGE);
+                Combos.strike(caster, level, target, DAMAGE, Element.FROST);
+                Combos.chill(target, GrimoriaConfig.get().comboChillTicks());
             }
         }
         for (int i = 0; i < RING_POINTS; i++) {

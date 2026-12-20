@@ -34,9 +34,9 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
     private static final int TITLE = 0xFFF1E6FF;
     private static final int LABEL = 0xFFB7A3DC;
     private static final int STATUS_BACK = 0xFF1D1235;
-    private static final int CARDS_X = 90;
+    private static final int CARDS_X = 86;
     private static final int CARDS_Y = 18;
-    private static final int CARD_COLUMNS = 6;
+    private static final int CARD_COLUMNS = 8;
     private static final int DETAILS_Y = 69;
     private static final int DETAILS_WIDTH = 144;
     private static final int STATUS_Y = 125;

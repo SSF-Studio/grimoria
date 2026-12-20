@@ -1,5 +1,6 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
+import io.github.santiagosantofimio.grimoria.school.School;
 import net.minecraft.network.chat.TranslatableComponent;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.config.SpellDefaults;
@@ -27,6 +28,10 @@ public abstract class Spell {
 
     public final Component displayName() {
         return new TranslatableComponent("spell.grimoria." + id());
+    }
+
+    public final School school() {
+        return defaults.school();
     }
 
     public final int color() {
