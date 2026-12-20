@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria.mana;
 
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
+import io.github.santiagosantofimio.grimoria.spell.SpellbookStorage;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -35,7 +36,7 @@ public final class ManaStorage extends SavedData {
         long now = player.getLevel().getGameTime();
         GrimoriaConfig config = GrimoriaConfig.get();
         ManaPool pool = pools.computeIfAbsent(player.getUUID(), id -> new ManaPool(config.manaMax(), config.manaRegenPerTick(), config.manaMax(), now));
-        pool.configure(config.manaMax() + MageGear.maxBonus(player, config.upgradedRobeMana()), config.manaRegenPerTick() + MageGear.regenBonus(player, config.upgradedRobeRegen()));
+        pool.configure(config.manaMax() + MageGear.maxBonus(player, config.upgradedRobeMana()), config.manaRegenPerTick() + MageGear.regenBonus(player, config.upgradedRobeRegen()) + config.school(SpellbookStorage.get(player.getLevel()).school(player)).regenPerTick());
         pool.update(now);
         setDirty();
         return pool;

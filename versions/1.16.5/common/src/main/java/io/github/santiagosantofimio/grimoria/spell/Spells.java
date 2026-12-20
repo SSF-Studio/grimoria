@@ -10,7 +10,8 @@ public final class Spells {
             new FireDartSpell(), new FrostNovaSpell(), new ArcaneLeapSpell(),
             new RemedySpell(), new GustSpell(), new AegisSpell(),
             new ChainLightningSpell(), new LifeDrainSpell(), new RootsSpell(),
-            new FeatherSpell(), new MagnetSpell(), new FamiliarSpell());
+            new FeatherSpell(), new MagnetSpell(), new FamiliarSpell(),
+            new EmberBurstSpell(), new IceLanceSpell(), new ArcanePulseSpell(), new HexMarkSpell());
 
     private Spells() {
     }

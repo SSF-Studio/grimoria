@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "grimoria:ether_shard"
+        },
+        {
+            "item": "grimoria:arcane_dust"
+        },
+        {
+            "item": "grimoria:arcane_dust"
+        },
+        {
+            "item": "minecraft:packed_ice"
+        },
+        {
+            "item": "minecraft:packed_ice"
+        }
+    ],
+    "result": {
+        "count": 1,
+        "item": "grimoria:frost_emblem"
+    }
+}

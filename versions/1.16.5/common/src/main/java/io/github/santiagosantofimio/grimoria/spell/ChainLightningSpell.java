@@ -33,10 +33,11 @@ public final class ChainLightningSpell extends Spell {
         LivingEntity current = first.get();
         Vec3 from = caster.getEyePosition(1.0F).add(0.0, -0.3, 0.0);
         float damage = (float) power;
-        while (current != null && struck.size() < MAX_TARGETS) {
+        int maxTargets = MAX_TARGETS + Combos.conductionExtraTargets(first.get());
+        while (current != null && struck.size() < maxTargets) {
             struck.add(current);
             Aim.line(level, ParticleTypes.ENCHANTED_HIT, from, Aim.middle(current));
-            current.hurt(DamageSource.indirectMagic(caster, caster), damage);
+            Combos.strike(caster, level, current, damage, Element.LIGHTNING);
             from = Aim.middle(current);
             damage *= DECAY;
             LivingEntity origin = current;

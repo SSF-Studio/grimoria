@@ -7,6 +7,7 @@ import io.github.santiagosantofimio.grimoria.network.ManaSyncPayload;
 import io.github.santiagosantofimio.grimoria.platform.Services;
 import io.github.santiagosantofimio.grimoria.spell.Mastery;
 import io.github.santiagosantofimio.grimoria.spell.Spell;
+import io.github.santiagosantofimio.grimoria.spell.SpellCaster;
 import io.github.santiagosantofimio.grimoria.spell.SpellbookStorage;
 import io.github.santiagosantofimio.grimoria.spell.Spells;
 import net.minecraft.server.level.ServerPlayer;
@@ -58,6 +59,6 @@ public final class ManaSync {
     }
 
     private static int cost(SpellbookStorage book, ServerPlayer player, Spell spell) {
-        return (int) Math.round(spell.stats().manaCost() * Mastery.costMultiplier(book.level(player, spell.id())) * 10.0);
+        return (int) Math.round(spell.stats().manaCost() * Mastery.costMultiplier(book.level(player, spell.id())) * SpellCaster.schoolModifiers(book, player, spell).cost() * 10.0);
     }
 }
