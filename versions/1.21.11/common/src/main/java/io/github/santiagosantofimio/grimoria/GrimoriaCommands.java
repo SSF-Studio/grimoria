@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.mana.ManaSync;
+import io.github.santiagosantofimio.grimoria.school.School;
 import io.github.santiagosantofimio.grimoria.spell.Spell;
 import io.github.santiagosantofimio.grimoria.spell.SpellbookStorage;
 import io.github.santiagosantofimio.grimoria.spell.Spells;
@@ -17,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public final class GrimoriaCommands {
 
@@ -32,6 +34,11 @@ public final class GrimoriaCommands {
                                 .then(Commands.argument("spell", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(Spells.ALL.stream().map(Spell::id), builder))
                                         .executes(context -> change(context, true)))))
+                .then(Commands.literal("school")
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("school", StringArgumentType.word())
+                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(Stream.concat(School.REAL.stream().map(School::id), Stream.of("none")), builder))
+                                        .executes(GrimoriaCommands::school))))
                 .then(Commands.literal("forget")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .then(Commands.argument("spell", StringArgumentType.word())
@@ -43,6 +50,24 @@ public final class GrimoriaCommands {
         GrimoriaConfig.load();
         context.getSource().sendSuccess(() -> Component.translatable("commands.grimoria.reload"), true);
         return 1;
+    }
+
+    private static int school(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        String schoolId = StringArgumentType.getString(context, "school");
+        School school = School.byId(schoolId);
+        if (school == School.NONE && !schoolId.equals("none")) {
+            context.getSource().sendFailure(Component.translatable("commands.grimoria.unknown_school", schoolId));
+            return 0;
+        }
+        int changed = 0;
+        for (ServerPlayer player : EntityArgument.getPlayers(context, "targets")) {
+            if (SpellbookStorage.get(player.level()).setSchool(player, school)) {
+                ManaSync.send(player);
+                changed++;
+                context.getSource().sendSuccess(() -> Component.translatable("commands.grimoria.school", player.getDisplayName(), Component.translatable("school.grimoria." + school.id())), true);
+            }
+        }
+        return changed;
     }
 
     private static int change(CommandContext<CommandSourceStack> context, boolean learn) throws CommandSyntaxException {
