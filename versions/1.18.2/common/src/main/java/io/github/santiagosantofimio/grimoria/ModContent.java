@@ -10,6 +10,8 @@ import io.github.santiagosantofimio.grimoria.item.ElixirItem;
 import io.github.santiagosantofimio.grimoria.item.GrimoireItem;
 import io.github.santiagosantofimio.grimoria.item.LoreItem;
 import io.github.santiagosantofimio.grimoria.item.MageArmorItem;
+import io.github.santiagosantofimio.grimoria.item.RelicItem;
+import io.github.santiagosantofimio.grimoria.item.RelicType;
 import io.github.santiagosantofimio.grimoria.item.MageArmorMaterial;
 import io.github.santiagosantofimio.grimoria.item.SchoolEmblemItem;
 import io.github.santiagosantofimio.grimoria.item.WandItem;
@@ -19,6 +21,7 @@ import io.github.santiagosantofimio.grimoria.school.School;
 import io.github.santiagosantofimio.grimoria.recipe.TomeRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+import io.github.santiagosantofimio.grimoria.worldgen.BuriedLibraryFeature;
 import io.github.santiagosantofimio.grimoria.worldgen.RuinedTowerFeature;
 import net.minecraft.core.Registry;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -85,6 +88,11 @@ public final class ModContent {
     public static final Supplier<Item> ARCANE_SEAL = item("arcane_seal", () -> new LoreItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
     public static final Supplier<Item> ARCANE_HEART = item("arcane_heart", () -> new LoreItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 
+    public static final Supplier<Item> ARCHIVIST_QUILL = relic(RelicType.QUILL);
+    public static final Supplier<Item> LENS_OF_TRUTH = relic(RelicType.LENS);
+    public static final Supplier<Item> SILVER_BOOKMARK = relic(RelicType.BOOKMARK);
+    public static final Supplier<Item> BOTTOMLESS_INKWELL = relic(RelicType.INKWELL);
+
     public static final Supplier<Item> EMBER_CORE = core(CoreType.EMBER);
     public static final Supplier<Item> CRYSTAL_CORE = core(CoreType.CRYSTAL);
     public static final Supplier<Item> WIND_CORE = core(CoreType.WIND);
@@ -105,8 +113,17 @@ public final class ModContent {
     public static final Supplier<Item> GRIMOIRE_WARDEN_SPAWN_EGG = item("grimoire_warden_spawn_egg",
             () -> Services.PLATFORM.spawnEgg(ModEntities.GRIMOIRE_WARDEN::get, 0x140A24, 0xFFD257, new Item.Properties()));
 
+    public static final Supplier<Item> WANDERING_TOME_SPAWN_EGG = item("wandering_tome_spawn_egg",
+            () -> Services.PLATFORM.spawnEgg(ModEntities.WANDERING_TOME::get, 0x6E3CA0, 0xF0BE46, new Item.Properties()));
+    public static final Supplier<Item> INK_GOLEM_SPAWN_EGG = item("ink_golem_spawn_egg",
+            () -> Services.PLATFORM.spawnEgg(ModEntities.INK_GOLEM::get, 0x24243E, 0xBE6EFF, new Item.Properties()));
+    public static final Supplier<Item> ARCHIVIST_SPAWN_EGG = item("archivist_spawn_egg",
+            () -> Services.PLATFORM.spawnEgg(ModEntities.ARCHIVIST::get, 0xE8DCC0, 0x8A4FD0, new Item.Properties()));
+
     public static final Supplier<Feature<NoneFeatureConfiguration>> RUINED_TOWER = Services.REGISTRAR.register(
             Registry.FEATURE, Constants.id("ruined_tower"), () -> new RuinedTowerFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> BURIED_LIBRARY = Services.REGISTRAR.register(
+            Registry.FEATURE, Constants.id("buried_library"), () -> new BuriedLibraryFeature(NoneFeatureConfiguration.CODEC));
 
     public static final Supplier<RecipeSerializer<ShapelessRecipe>> TOME_RECIPE = Services.REGISTRAR.register(
             Registry.RECIPE_SERIALIZER, Constants.id("tome"), TomeRecipe.Serializer::new);
@@ -125,6 +142,10 @@ public final class ModContent {
         Supplier<Block> block = Services.REGISTRAR.register(Registry.BLOCK, Constants.id(name), factory);
         item(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
+    }
+
+    private static Supplier<Item> relic(RelicType type) {
+        return item(type.itemId(), () -> new RelicItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE), type));
     }
 
     private static Supplier<Item> item(String name, Supplier<Item> factory) {

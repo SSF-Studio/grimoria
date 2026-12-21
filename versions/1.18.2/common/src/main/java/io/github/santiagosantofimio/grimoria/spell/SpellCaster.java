@@ -2,6 +2,8 @@ package io.github.santiagosantofimio.grimoria.spell;
 
 import net.minecraft.network.chat.TranslatableComponent;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
+import io.github.santiagosantofimio.grimoria.item.RelicType;
+import io.github.santiagosantofimio.grimoria.item.Relics;
 import io.github.santiagosantofimio.grimoria.item.CoreType;
 import io.github.santiagosantofimio.grimoria.item.WandTier;
 import io.github.santiagosantofimio.grimoria.mana.MageGear;
@@ -35,6 +37,10 @@ public final class SpellCaster {
             Feedback.fail(player, new TranslatableComponent("message.grimoria.not_learned", spell.coloredName()));
             return FAILED;
         }
+        if (Censorship.isSilenced(player, spell.id(), level.getGameTime())) {
+            Feedback.fail(player, new TranslatableComponent("message.grimoria.censored", spell.coloredName()));
+            return FAILED;
+        }
         CoreType.Stats modifiers = GrimoriaConfig.get().core(core);
         School.Modifiers school = schoolModifiers(book, player, spell);
         SpellStats base = spell.stats();
@@ -60,6 +66,10 @@ public final class SpellCaster {
             Feedback.celebrate(player, new TranslatableComponent("message.grimoria.mastery_up", spell.coloredName(), newLevel));
         }
         ManaSync.send(player, pool);
-        return Math.max(1, (int) Math.round(stats.cooldownTicks() * tier.cooldownMultiplier() * modifiers.cooldown() * school.cooldown()));
+        if (Relics.has(player, RelicType.LENS)) {
+            Combos.revealNearby(player, level);
+        }
+        double quill = Relics.has(player, RelicType.QUILL) ? GrimoriaConfig.get().quillCooldownMultiplier() : 1.0;
+        return Math.max(1, (int) Math.round(stats.cooldownTicks() * tier.cooldownMultiplier() * modifiers.cooldown() * school.cooldown() * quill));
     }
 }

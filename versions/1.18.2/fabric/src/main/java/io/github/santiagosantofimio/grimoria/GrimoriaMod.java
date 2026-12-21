@@ -41,6 +41,8 @@ public class GrimoriaMod implements ModInitializer {
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, ModEntities.ROGUE_MAGE.get(), 8, 1, 1);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES,
                 BuiltinRegistries.PLACED_FEATURE.getResourceKey(ModWorldgen.ruinedTower().value()).orElseThrow());
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_STRUCTURES,
+                BuiltinRegistries.PLACED_FEATURE.getResourceKey(ModWorldgen.buriedLibrary().value()).orElseThrow());
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> PlayerJoin.handle(handler.getPlayer()));
     }
 }

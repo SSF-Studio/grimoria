@@ -26,6 +26,7 @@ public final class ModWorldgen {
 
     private static Holder<PlacedFeature> etherOre;
     private static Holder<PlacedFeature> ruinedTower;
+    private static Holder<PlacedFeature> buriedLibrary;
 
     private ModWorldgen() {
     }
@@ -56,5 +57,18 @@ public final class ModWorldgen {
                     BiomeFilter.biome());
         }
         return ruinedTower;
+    }
+
+    public static synchronized Holder<PlacedFeature> buriedLibrary() {
+        if (buriedLibrary == null) {
+            Holder<ConfiguredFeature<NoneFeatureConfiguration, ?>> configured = FeatureUtils.register("grimoria:buried_library",
+                    ModContent.BURIED_LIBRARY.get(), NoneFeatureConfiguration.INSTANCE);
+            buriedLibrary = PlacementUtils.register("grimoria:buried_library", configured,
+                    RarityFilter.onAverageOnceEvery(40),
+                    InSquarePlacement.spread(),
+                    HeightRangePlacement.uniform(VerticalAnchor.absolute(-48), VerticalAnchor.absolute(24)),
+                    BiomeFilter.biome());
+        }
+        return buriedLibrary;
     }
 }
