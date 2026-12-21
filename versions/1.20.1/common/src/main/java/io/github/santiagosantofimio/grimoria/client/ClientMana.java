@@ -1,6 +1,8 @@
 package io.github.santiagosantofimio.grimoria.client;
 
 import io.github.santiagosantofimio.grimoria.item.CoreType;
+import io.github.santiagosantofimio.grimoria.item.RelicType;
+import io.github.santiagosantofimio.grimoria.item.Relics;
 import io.github.santiagosantofimio.grimoria.mana.MageGear;
 import io.github.santiagosantofimio.grimoria.network.ManaSyncPayload;
 import net.minecraft.client.Minecraft;
@@ -58,6 +60,9 @@ public final class ClientMana {
         }
         long elapsed = Math.max(0L, minecraft.level.getGameTime() - syncedAtTick);
         double regen = regenPerTick + (minecraft.player == null ? 0.0 : MageGear.regenBonus(minecraft.player, tuned(1, MageGear.REGEN_PER_PIECE)));
+        if (minecraft.player != null && Relics.has(minecraft.player, RelicType.INKWELL)) {
+            regen *= 1.25;
+        }
         return Math.min(max(), mana + elapsed * regen);
     }
 
