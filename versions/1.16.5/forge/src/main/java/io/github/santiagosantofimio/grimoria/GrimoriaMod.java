@@ -59,6 +59,7 @@ public class GrimoriaMod {
         event.enqueueWork(() -> {
             ModWorldgen.etherOre();
             ModWorldgen.ruinedTower();
+            ModWorldgen.buriedLibrary();
             SpawnPlacements.register(ModEntities.WISP.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Wisp::canSpawn);
             SpawnPlacements.register(ModEntities.ROGUE_MAGE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         });
@@ -73,6 +74,7 @@ public class GrimoriaMod {
         if (category != Biome.BiomeCategory.NETHER && category != Biome.BiomeCategory.THEEND) {
             event.getGeneration().addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModWorldgen.etherOre());
             event.getGeneration().addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, ModWorldgen.ruinedTower());
+            event.getGeneration().addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, ModWorldgen.buriedLibrary());
             event.getSpawns().addSpawn(MobCategory.AMBIENT, new MobSpawnSettings.SpawnerData(ModEntities.WISP.get(), 6, 1, 2));
             event.getSpawns().addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.ROGUE_MAGE.get(), 8, 1, 1));
         }

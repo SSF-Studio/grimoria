@@ -41,6 +41,9 @@ public final class GrimoriaConfig {
     private final Map<CoreType, CoreType.Stats> cores = new EnumMap<>(CoreType.class);
     private final Map<School, School.Modifiers> schools = new EnumMap<>(School.class);
     private final JsonObject combos;
+    private final JsonObject relics;
+    private final JsonObject library;
+    private final JsonObject archivist;
     private final Map<String, SpellStats> spellOverrides = new HashMap<>();
 
     private GrimoriaConfig(JsonObject json) {
@@ -78,6 +81,9 @@ public final class GrimoriaConfig {
                     nonNegative(entry.get("manaRegenPerTick"), fallback.regenPerTick())));
         }
         this.combos = object(json, "combos");
+        this.relics = object(json, "relics");
+        this.library = object(json, "library");
+        this.archivist = object(json, "archivist");
         JsonObject spells = json.getAsJsonObject("spells");
         if (spells != null) {
             for (Map.Entry<String, JsonElement> entry : spells.entrySet()) {
@@ -158,6 +164,59 @@ public final class GrimoriaConfig {
 
     public double comboMultiplier(Combos.Kind kind) {
         return nonNegative(object(combos, kind.id()).get("multiplier"), kind.defaultMultiplier());
+    }
+
+    public double archivistHealth() {
+        return positive(archivist.get("health"), 400.0);
+    }
+
+    public double archivistShieldSeconds() {
+        return positive(archivist.get("shieldSeconds"), 15.0);
+    }
+
+    public double archivistShieldSecondsFinal() {
+        return positive(archivist.get("shieldSecondsFinalPhase"), 8.0);
+    }
+
+    public double archivistMismatchMultiplier() {
+        return Math.min(1.0, nonNegative(archivist.get("mismatchMultiplier"), 0.2));
+    }
+
+    public int archivistSilenceSeconds() {
+        return (int) positive(archivist.get("silenceSeconds"), 8.0);
+    }
+
+    public boolean libraryArchivist() {
+        JsonElement element = library.get("archivist");
+        return element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isBoolean() || element.getAsBoolean();
+    }
+
+    public int libraryTomes() {
+        return (int) Math.min(12.0, nonNegative(library.get("tomes"), 4.0));
+    }
+
+    public int libraryGolems() {
+        return (int) Math.min(6.0, nonNegative(library.get("golems"), 2.0));
+    }
+
+    public double quillCooldownMultiplier() {
+        return Math.min(1.0, positive(relics.get("quillCooldownMultiplier"), 0.9));
+    }
+
+    public double bookmarkManaPerCombo() {
+        return nonNegative(relics.get("bookmarkManaPerCombo"), 5.0);
+    }
+
+    public double inkwellRegenMultiplier() {
+        return Math.max(1.0, positive(relics.get("inkwellRegenMultiplier"), 1.25));
+    }
+
+    public double lensRange() {
+        return positive(relics.get("lensRange"), 16.0);
+    }
+
+    public int lensGlowTicks() {
+        return (int) positive(relics.get("lensGlowTicks"), 100.0);
     }
 
     public int comboChillTicks() {
@@ -301,6 +360,25 @@ public final class GrimoriaConfig {
             combos.add(kind.id(), entry);
         }
         root.add("combos", combos);
+        JsonObject relics = new JsonObject();
+        relics.addProperty("quillCooldownMultiplier", 0.9);
+        relics.addProperty("bookmarkManaPerCombo", 5.0);
+        relics.addProperty("inkwellRegenMultiplier", 1.25);
+        relics.addProperty("lensRange", 16.0);
+        relics.addProperty("lensGlowTicks", 100);
+        root.add("relics", relics);
+        JsonObject library = new JsonObject();
+        library.addProperty("tomes", 4);
+        library.addProperty("golems", 2);
+        library.addProperty("archivist", true);
+        root.add("library", library);
+        JsonObject archivist = new JsonObject();
+        archivist.addProperty("health", 400.0);
+        archivist.addProperty("shieldSeconds", 15.0);
+        archivist.addProperty("shieldSecondsFinalPhase", 8.0);
+        archivist.addProperty("mismatchMultiplier", 0.2);
+        archivist.addProperty("silenceSeconds", 8);
+        root.add("archivist", archivist);
         JsonObject spells = new JsonObject();
         for (SpellDefaults.Entry entry : SpellDefaults.ALL) {
             JsonObject spell = new JsonObject();

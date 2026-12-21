@@ -193,6 +193,10 @@ public class GuideScreen extends Screen implements GuideCanvas {
                         Arrays.asList(stack(ModContent.WISP_ESSENCE))));
                 pages.add(GuidePages.creature("rogue_mage", creature(() -> ModEntities.ROGUE_MAGE.get().create(minecraft.level)), 29.0F, 0.0F,
                         Arrays.asList(stack(ModRegistries.ARCANE_DUST), stack(ModContent.MAGE_CLOTH), stack(ModRegistries.SPELL_TOME))));
+                pages.add(GuidePages.creature("wandering_tome", creature(() -> ModEntities.WANDERING_TOME.get().create(minecraft.level)), 60.0F, 0.3F,
+                        Arrays.asList(stack(() -> net.minecraft.world.item.Items.BOOK), stack(ModRegistries.ARCANE_DUST))));
+                pages.add(GuidePages.creature("ink_golem", creature(() -> ModEntities.INK_GOLEM.get().create(minecraft.level)), 20.0F, 0.0F,
+                        Arrays.asList(stack(() -> net.minecraft.world.item.Items.INK_SAC), stack(ModRegistries.ARCANE_DUST), stack(ModRegistries.ETHER_SHARD))));
                 break;
             }
             default: {
@@ -200,6 +204,9 @@ public class GuideScreen extends Screen implements GuideCanvas {
                         Arrays.asList(stack(ModContent.ARCANE_HEART), stack(ModRegistries.SPELL_TOME), stack(ModContent.ETHER_BLOCK_ITEM))));
                 pages.addAll(GuidePages.text(font, title, body));
                 pages.add(GuidePages.recipes("arcane_seal", "archmage_scepter"));
+                pages.add(GuidePages.creature("archivist", creature(() -> ModEntities.ARCHIVIST.get().create(minecraft.level)), 19.0F, 0.0F,
+                        Arrays.asList(stack(ModContent.SILVER_BOOKMARK), stack(ModRegistries.SPELL_TOME), stack(ModRegistries.ETHER_SHARD))));
+                pages.addAll(GuidePages.text(font, new TranslatableComponent("guide.grimoria.relics.title"), "guide.grimoria.relics.text"));
                 break;
             }
         }

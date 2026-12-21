@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import io.github.santiagosantofimio.grimoria.client.model.VoxelPoses;
+import io.github.santiagosantofimio.grimoria.client.render.TomeRenderer;
 import io.github.santiagosantofimio.grimoria.client.render.VoxelMobRenderer;
 import io.github.santiagosantofimio.grimoria.client.render.WispRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -38,5 +39,8 @@ public final class ClientEntities {
         sink.accept(ModEntities.WISP.get(), WispRenderer::new);
         sink.accept(ModEntities.ROGUE_MAGE.get(), dispatcher -> new VoxelMobRenderer<>(dispatcher, "rogue_mage", 0.5F, VoxelPoses.mage(0.0F)));
         sink.accept(ModEntities.GRIMOIRE_WARDEN.get(), dispatcher -> new VoxelMobRenderer<>(dispatcher, "grimoire_warden", 0.9F, VoxelPoses.mage(1.2F)));
+        sink.accept(ModEntities.WANDERING_TOME.get(), TomeRenderer::new);
+        sink.accept(ModEntities.ARCHIVIST.get(), dispatcher -> new VoxelMobRenderer<>(dispatcher, "archivist", 0.8F, VoxelPoses.mage(0.0F)));
+        sink.accept(ModEntities.INK_GOLEM.get(), dispatcher -> new VoxelMobRenderer<>(dispatcher, "ink_golem", 0.9F, VoxelPoses.golem()));
     }
 }

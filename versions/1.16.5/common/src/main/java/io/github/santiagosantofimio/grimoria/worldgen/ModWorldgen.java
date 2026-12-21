@@ -22,7 +22,11 @@ public final class ModWorldgen {
     public static final ResourceLocation RUINED_TOWER_ID = Constants.id("ruined_tower");
     public static final ResourceKey<ConfiguredFeature<?, ?>> RUINED_TOWER_KEY = ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, RUINED_TOWER_ID);
 
+    public static final ResourceLocation BURIED_LIBRARY_ID = Constants.id("buried_library");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BURIED_LIBRARY_KEY = ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, BURIED_LIBRARY_ID);
+
     private static ConfiguredFeature<?, ?> etherOre;
+    private static ConfiguredFeature<?, ?> buriedLibrary;
     private static ConfiguredFeature<?, ?> ruinedTower;
 
     private ModWorldgen() {
@@ -50,5 +54,17 @@ public final class ModWorldgen {
             Registry.register(BuiltinRegistries.CONFIGURED_FEATURE, RUINED_TOWER_ID, ruinedTower);
         }
         return ruinedTower;
+    }
+
+    public static synchronized ConfiguredFeature<?, ?> buriedLibrary() {
+        if (buriedLibrary == null) {
+            buriedLibrary = ModContent.BURIED_LIBRARY.get()
+                    .configured(NoneFeatureConfiguration.INSTANCE)
+                    .range(40)
+                    .squared()
+                    .chance(40);
+            Registry.register(BuiltinRegistries.CONFIGURED_FEATURE, BURIED_LIBRARY_ID, buriedLibrary);
+        }
+        return buriedLibrary;
     }
 }

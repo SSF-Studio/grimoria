@@ -26,6 +26,7 @@ public class GrimoriaMod implements ModInitializer {
         CommonClass.init();
         ModWorldgen.etherOre();
         ModWorldgen.ruinedTower();
+        ModWorldgen.buriedLibrary();
         ServerPlayNetworking.registerGlobalReceiver(CycleSpellPayload.ID, (server, player, handler, buffer, sender) -> server.execute(() -> WandItem.cycleHeld(player)));
         CommandRegistrationCallback.EVENT.register((dispatcher, dedicated) -> GrimoriaCommands.register(dispatcher));
         LootTableLoadingCallback.EVENT.register((resourceManager, lootManager, id, supplier, setter) -> {
@@ -41,6 +42,7 @@ public class GrimoriaMod implements ModInitializer {
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.AMBIENT, ModEntities.WISP.get(), 6, 1, 2);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, ModEntities.ROGUE_MAGE.get(), 8, 1, 1);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES, ModWorldgen.RUINED_TOWER_KEY);
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_STRUCTURES, ModWorldgen.BURIED_LIBRARY_KEY);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> PlayerJoin.handle(handler.player));
     }
 }

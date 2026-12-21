@@ -48,4 +48,39 @@ public final class VoxelPoses {
             }
         };
     }
+
+    public static VoxelPose tome() {
+        return (part, aggressive, limbSwing, limbSwingAmount, age, attackTime) -> {
+            float flap = Mth.sin(age * 0.9F) * 0.7F;
+            part.lift = Mth.sin(age * 0.12F) * 0.8F;
+            if (part.name.equals("right_wing")) {
+                part.zRot = -flap;
+            } else if (part.name.equals("left_wing")) {
+                part.zRot = flap;
+            }
+        };
+    }
+
+    public static VoxelPose golem() {
+        return (part, aggressive, limbSwing, limbSwingAmount, age, attackTime) -> {
+            float step = Mth.cos(limbSwing * 0.5F) * limbSwingAmount;
+            float swing = Mth.sin(attackTime * (float) Math.PI);
+            switch (part.name) {
+                case "right_leg":
+                    part.xRot = step * 0.7F;
+                    break;
+                case "left_leg":
+                    part.xRot = -step * 0.7F;
+                    break;
+                case "right_arm":
+                    part.xRot = -step * 0.4F - swing * 1.6F - (aggressive ? 0.5F : 0.0F);
+                    break;
+                case "left_arm":
+                    part.xRot = step * 0.4F - swing * 1.6F - (aggressive ? 0.5F : 0.0F);
+                    break;
+                default:
+                    break;
+            }
+        };
+    }
 }
