@@ -1,8 +1,8 @@
 # Grimoria
 
-Mod de magia para Minecraft: varitas, dieciséis hechizos, escuelas de magia, un altar arcano, rituales, criaturas, torres en ruinas y un jefe. Funciona en un jugador y en servidores pequeños, y hay que instalarlo en el cliente y en el servidor.
+Mod de magia para Minecraft: varitas, dieciséis hechizos, escuelas de magia, un altar arcano, rituales, criaturas, torres en ruinas, una biblioteca enterrada y dos jefes. Funciona en un jugador y en servidores pequeños, y hay que instalarlo en el cliente y en el servidor.
 
-Magic mod for Minecraft: wands, sixteen spells, magic schools, an arcane altar, rituals, creatures, ruined towers and a boss. Works in singleplayer and small servers; install it on both client and server.
+Magic mod for Minecraft: wands, sixteen spells, magic schools, an arcane altar, rituals, creatures, ruined towers, a buried library and two bosses. Works in singleplayer and small servers; install it on both client and server.
 
 ## Contenido
 
@@ -16,7 +16,9 @@ Magic mod for Minecraft: wands, sixteen spells, magic schools, an arcane altar, 
 - **Rituales:** pon ofrendas en pedestales alrededor del altar para cambiar el clima, pasar la noche, atraer fuegos fatuos, hacer crecer cultivos o mejorar una túnica.
 - **Núcleos de varita:** brasa, cristal, viento y tiempo. Cada uno da una ventaja y cobra un precio.
 - **Grimorio:** libro guía ilustrado con recetas, hechizos y criaturas. Se entrega al entrar por primera vez.
-- **Criaturas:** fuegos fatuos, hechiceros renegados y el Guardián del Grimorio.
+- **Criaturas:** fuegos fatuos, hechiceros renegados, tomos errantes, gólems de tinta y los jefes Guardián del Grimorio y Archivista.
+- **Biblioteca enterrada:** estructura subterránea con cofres, guardianes y el Archivista, un jefe con Égida elemental.
+- **Reliquias:** Pluma del archivista, Lente de la verdad, Marcapáginas de plata y Tintero sin fondo; se llevan en la mano secundaria.
 - **Torres en ruinas:** con altar, cofre de tomos y obelisco de maná.
 - **Túnicas de mago:** más maná máximo y más regeneración; el conjunto completo abarata los hechizos.
 - **Alquimia:** cultiva flor lunar y prepara elixires de maná.

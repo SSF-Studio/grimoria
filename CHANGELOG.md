@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0
+
+### Nuevo
+
+- Biblioteca enterrada: estructura subterránea con sala, galería, pozo de entrada con escalera, marcador en la superficie y cuatro cofres.
+- Tomo errante: libro volador que orbita y dispara chispas. Gólem de tinta: guardián resistente cuyos golpes ralentizan y que deja charcos de tinta.
+- El Archivista, segundo jefe, duerme en la biblioteca. Su Égida elemental rota entre fuego, escarcha y arcano: los hechizos de otra escuela y el daño que no es de hechizo hacen solo el 20%. Tiene tres fases, con Censura (silencia tu hechizo seleccionado), runas explosivas e invocaciones.
+- Cuatro reliquias, de mano secundaria: Pluma del archivista (-10% de enfriamiento), Lente de la verdad (muestra enemigos helados o marcados), Marcapáginas de plata (cada combo devuelve 5 de maná) y Tintero sin fondo (+25% de regeneración de maná).
+- Huevos de aparición de las tres criaturas nuevas; desde 1.21.11 tienen la forma de cada mob.
+- Páginas nuevas en el Grimorio y dos logros: reunir las cuatro reliquias y derrotar al Archivista.
+- Secciones `relics`, `library` y `archivist` en la configuración.
+
 ## 1.3.0
 
 ### Nuevo

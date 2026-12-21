@@ -2,7 +2,7 @@
 
 ## Summary
 
-Magic wands, sixteen spells, magic schools, combos, creatures, ruined towers, a boss, rituals and an arcane altar.
+Magic wands, sixteen spells, magic schools, combos, creatures, ruined towers, a buried library, two bosses, rituals and an arcane altar.
 
 ## Description
 
@@ -69,6 +69,13 @@ Wand cores change how a wand plays. Swap them at the altar whenever you like.
 - **Wind Core:** Longer range and wider areas, slower to recover.
 - **Time Core:** Faster cooldowns, higher mana cost.
 
+## Buried library
+
+Deep underground lies a buried library, marked by a small sign on the surface. A shaft with a staircase leads down to a hall guarded by Ink Golems and Wandering Tomes, and four chests hold tomes and relics. At its heart sleeps the Archivist.
+
+- **The Archivist:** Wakes when you come close. His elemental Aegis rotates between fire, frost and arcane; spells of another school and non-spell damage deal only 20%. Three phases, with Censorship that silences your selected spell.
+- **Relics:** Held in the off hand. Archivist's Quill (faster casting), Lens of Truth (shows frozen and marked enemies), Silver Bookmark (combos refund mana) and Bottomless Inkwell (faster mana regeneration).
+
 ## Features
 
 - **Illustrated Grimoire:** An in-game guide book with recipes, spells and creatures. You get it the first time you join.
@@ -100,7 +107,25 @@ Sharing the mod, reporting bugs and suggesting spells on Discord helps just as m
 
 ## Español
 
-Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas y un jefe. El mod se ve en español si tu juego está en español.
+Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas, una biblioteca enterrada, cuatro reliquias y dos jefes. El mod se ve en español si tu juego está en español.
+
+## Version 1.4.0 changelog
+
+- Buried library: an underground structure with a hall, shaft and four chests.
+- Wandering Tome and Ink Golem creatures, with spawn eggs.
+- The Archivist, a second boss with an elemental Aegis, Censorship and three phases.
+- Four relics: Archivist's Quill, Lens of Truth, Silver Bookmark and Bottomless Inkwell.
+- New Grimoire pages, two advancements and `relics`, `library` and `archivist` config sections.
+- Spawn eggs shaped like their mob from 1.21.11.
+
+---
+
+- Biblioteca enterrada: estructura subterránea con sala, pozo y cuatro cofres.
+- Criaturas Tomo errante y Gólem de tinta, con huevos de aparición.
+- El Archivista, segundo jefe con Égida elemental, Censura y tres fases.
+- Cuatro reliquias: Pluma del archivista, Lente de la verdad, Marcapáginas de plata y Tintero sin fondo.
+- Páginas nuevas en el Grimorio, dos logros y secciones `relics`, `library` y `archivist` en la configuración.
+- Huevos de aparición con la forma de cada mob desde 1.21.11.
 
 ## Version 1.3.0 changelog
 
