@@ -131,6 +131,81 @@ public class GrimoriaGameTests {
     }
 
     @GameTest
+    public void buriedLibraryBuildsHallChestsAndShaft(GameTestHelper helper) {
+        GrimoriaScenarios.buriedLibraryBuildsHallChestsAndShaft(helper);
+    }
+
+    @GameTest
+    public void quillSpeedsUpCasting(GameTestHelper helper) {
+        GrimoriaScenarios.quillSpeedsUpCasting(helper);
+    }
+
+    @GameTest
+    public void quillIsIgnoredInTheMainHand(GameTestHelper helper) {
+        GrimoriaScenarios.quillIsIgnoredInTheMainHand(helper);
+    }
+
+    @GameTest
+    public void bookmarkRefundsManaOnCombo(GameTestHelper helper) {
+        GrimoriaScenarios.bookmarkRefundsManaOnCombo(helper);
+    }
+
+    @GameTest
+    public void inkwellBoostsRegeneration(GameTestHelper helper) {
+        GrimoriaScenarios.inkwellBoostsRegeneration(helper);
+    }
+
+    @GameTest
+    public void lensRevealsComboMarks(GameTestHelper helper) {
+        GrimoriaScenarios.lensRevealsComboMarks(helper);
+    }
+
+    @GameTest
+    public void vaultChestHoldsARelic(GameTestHelper helper) {
+        GrimoriaScenarios.vaultChestHoldsARelic(helper);
+    }
+
+    @GameTest
+    public void inkGolemSlowsWhatItHits(GameTestHelper helper) {
+        GrimoriaScenarios.inkGolemSlowsWhatItHits(helper);
+    }
+
+    @GameTest
+    public void wanderingTomeFiresSparks(GameTestHelper helper) {
+        GrimoriaScenarios.wanderingTomeFiresSparks(helper);
+    }
+
+    @GameTest
+    public void libraryIsGuarded(GameTestHelper helper) {
+        GrimoriaScenarios.libraryIsGuarded(helper);
+    }
+
+    @GameTest
+    public void archivistSleepsUntilWoken(GameTestHelper helper) {
+        GrimoriaScenarios.archivistSleepsUntilWoken(helper);
+    }
+
+    @GameTest
+    public void archivistShieldFavoursItsSchool(GameTestHelper helper) {
+        GrimoriaScenarios.archivistShieldFavoursItsSchool(helper);
+    }
+
+    @GameTest
+    public void archivistShieldRotates(GameTestHelper helper) {
+        GrimoriaScenarios.archivistShieldRotates(helper);
+    }
+
+    @GameTest
+    public void archivistPhasesFollowHealth(GameTestHelper helper) {
+        GrimoriaScenarios.archivistPhasesFollowHealth(helper);
+    }
+
+    @GameTest
+    public void censorshipSilencesOnlyTheChosenSpell(GameTestHelper helper) {
+        GrimoriaScenarios.censorshipSilencesOnlyTheChosenSpell(helper);
+    }
+
+    @GameTest
     public void lootAndRecipeDataIsLoaded(GameTestHelper helper) {
         GrimoriaScenarios.lootAndRecipeDataIsLoaded(helper);
     }
