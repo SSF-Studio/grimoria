@@ -135,6 +135,81 @@ public class GrimoriaGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void buriedLibraryBuildsHallChestsAndShaft(GameTestHelper helper) {
+        GrimoriaScenarios.buriedLibraryBuildsHallChestsAndShaft(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void quillSpeedsUpCasting(GameTestHelper helper) {
+        GrimoriaScenarios.quillSpeedsUpCasting(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void quillIsIgnoredInTheMainHand(GameTestHelper helper) {
+        GrimoriaScenarios.quillIsIgnoredInTheMainHand(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void bookmarkRefundsManaOnCombo(GameTestHelper helper) {
+        GrimoriaScenarios.bookmarkRefundsManaOnCombo(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void inkwellBoostsRegeneration(GameTestHelper helper) {
+        GrimoriaScenarios.inkwellBoostsRegeneration(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void lensRevealsComboMarks(GameTestHelper helper) {
+        GrimoriaScenarios.lensRevealsComboMarks(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void vaultChestHoldsARelic(GameTestHelper helper) {
+        GrimoriaScenarios.vaultChestHoldsARelic(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void inkGolemSlowsWhatItHits(GameTestHelper helper) {
+        GrimoriaScenarios.inkGolemSlowsWhatItHits(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void wanderingTomeFiresSparks(GameTestHelper helper) {
+        GrimoriaScenarios.wanderingTomeFiresSparks(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void libraryIsGuarded(GameTestHelper helper) {
+        GrimoriaScenarios.libraryIsGuarded(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void archivistSleepsUntilWoken(GameTestHelper helper) {
+        GrimoriaScenarios.archivistSleepsUntilWoken(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void archivistShieldFavoursItsSchool(GameTestHelper helper) {
+        GrimoriaScenarios.archivistShieldFavoursItsSchool(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void archivistShieldRotates(GameTestHelper helper) {
+        GrimoriaScenarios.archivistShieldRotates(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void archivistPhasesFollowHealth(GameTestHelper helper) {
+        GrimoriaScenarios.archivistPhasesFollowHealth(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void censorshipSilencesOnlyTheChosenSpell(GameTestHelper helper) {
+        GrimoriaScenarios.censorshipSilencesOnlyTheChosenSpell(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void lootAndRecipeDataIsLoaded(GameTestHelper helper) {
         GrimoriaScenarios.lootAndRecipeDataIsLoaded(helper);
     }

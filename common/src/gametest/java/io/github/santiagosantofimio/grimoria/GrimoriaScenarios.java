@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria;
 
 import io.github.santiagosantofimio.grimoria.item.CoreType;
+import io.github.santiagosantofimio.grimoria.ModEntities;
 import io.github.santiagosantofimio.grimoria.item.WandTier;
 import io.github.santiagosantofimio.grimoria.school.School;
 import io.github.santiagosantofimio.grimoria.spell.Combos;
@@ -351,8 +352,228 @@ public final class GrimoriaScenarios {
         helper.succeed();
     }
 
+    public static void buriedLibraryBuildsHallChestsAndShaft(GameTestHelper helper) {
+        BlockPos base = helper.absolutePos(new BlockPos(8, 2, 8));
+        BlockPos origin = new BlockPos(base.getX(), 120, base.getZ());
+        net.minecraft.world.level.levelgen.feature.Feature<?> feature = ModContent.BURIED_LIBRARY.get();
+        ((io.github.santiagosantofimio.grimoria.worldgen.BuriedLibraryFeature) feature).build(helper.getLevel(), helper.getLevel().getRandom(), origin, origin.getY() + 24);
+        int bookshelves = 0;
+        for (int x = -10; x <= 10; x++) {
+            for (int y = 0; y <= 9; y++) {
+                for (int z = -10; z <= 10; z++) {
+                    if (helper.getLevel().getBlockState(origin.offset(x, y, z)).is(Blocks.BOOKSHELF)) {
+                        bookshelves++;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(bookshelves > 120, "expected many bookshelves, got " + bookshelves);
+        helper.assertTrue(helper.getLevel().getBlockState(origin.offset(0, 3, 0)).isAir(), "hall centre must be open");
+        helper.assertTrue(helper.getLevel().getBlockState(origin.offset(0, -1, 0)).is(ModContent.CHISELED_ARCANE_BRICKS.get()), "rune circle centre missing");
+        helper.assertTrue(helper.getLevel().getBlockState(origin.offset(6, 5, 0)).is(Blocks.LADDER), "shaft ladder missing");
+        helper.assertTrue(helper.getLevel().getBlockState(origin.offset(5, 20, 0)).isAir(), "shaft must be open");
+        helper.assertTrue(helper.getLevel().getBlockState(origin.offset(5, 24, -3)).is(Blocks.LECTERN), "surface lectern missing");
+        for (int[] corner : new int[][]{{-8, -8}, {8, -8}, {-8, 8}, {8, 8}}) {
+            BlockPos chest = origin.offset(corner[0], 0, corner[1]);
+            helper.assertTrue(helper.getLevel().getBlockState(chest).is(Blocks.CHEST), "chest missing at " + corner[0] + "," + corner[1]);
+            CompoundTag data = helper.getLevel().getBlockEntity(chest).saveWithoutMetadata(helper.getLevel().registryAccess());
+            helper.assertTrue(data.contains("LootTable"), "chest without loot table at " + corner[0] + "," + corner[1]);
+        }
+        helper.succeed();
+    }
+
+    private static double cooldownWith(GameTestHelper helper, Item relic) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "fire_dart");
+        if (relic != null) {
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(relic));
+        }
+        return SpellCaster.tryCast(player, helper.getLevel(), Spells.byId("fire_dart").orElseThrow(), WandTier.APPRENTICE, CoreType.NONE);
+    }
+
+    public static void quillSpeedsUpCasting(GameTestHelper helper) {
+        double plain = cooldownWith(helper, null);
+        double quill = cooldownWith(helper, ModContent.ARCHIVIST_QUILL.get());
+        helper.assertTrue(plain > 0 && Math.abs(quill - Math.round(plain * 0.9)) <= 1, "quill cuts cooldown by 10 percent: " + plain + " vs " + quill);
+        helper.succeed();
+    }
+
+    public static void quillIsIgnoredInTheMainHand(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModContent.ARCHIVIST_QUILL.get()));
+        helper.assertTrue(!io.github.santiagosantofimio.grimoria.item.Relics.has(player, io.github.santiagosantofimio.grimoria.item.RelicType.QUILL), "relics only work in the off hand");
+        helper.succeed();
+    }
+
+    public static void bookmarkRefundsManaOnCombo(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(ModContent.SILVER_BOOKMARK.get()));
+        ManaPool pool = ManaStorage.get(helper.getLevel()).poolOf(player);
+        pool.trySpend(50.0, helper.getLevel().getGameTime());
+        double before = pool.mana();
+        Zombie zombie = zombie(helper, 4, 6);
+        zombie.setRemainingFireTicks(100);
+        Combos.strike(player, helper.getLevel(), zombie, 5.0F, Element.FROST);
+        helper.assertTrue(Math.abs(mana(helper, player) - (before + 5.0)) < 0.5, "combo refunds 5 mana, got " + (mana(helper, player) - before));
+        Zombie plain = zombie(helper, 5, 6);
+        double after = mana(helper, player);
+        Combos.strike(player, helper.getLevel(), plain, 5.0F, Element.FROST);
+        helper.assertTrue(Math.abs(mana(helper, player) - after) < 0.5, "no refund without a combo");
+        helper.succeed();
+    }
+
+    public static void inkwellBoostsRegeneration(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        double plain = ManaStorage.get(helper.getLevel()).poolOf(player).regenPerTick();
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(ModContent.BOTTOMLESS_INKWELL.get()));
+        double boosted = ManaStorage.get(helper.getLevel()).poolOf(player).regenPerTick();
+        helper.assertTrue(Math.abs(boosted - plain * 1.25) < 0.0001, "inkwell adds 25 percent regen: " + plain + " vs " + boosted);
+        helper.succeed();
+    }
+
+    public static void lensRevealsComboMarks(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "aegis");
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(ModContent.LENS_OF_TRUTH.get()));
+        Zombie chilled = zombie(helper, 4, 6);
+        Zombie plain = zombie(helper, 5, 6);
+        Combos.chill(chilled, 200);
+        cast(helper, player);
+        helper.assertTrue(chilled.hasEffect(MobEffects.GLOWING), "chilled enemy glows");
+        helper.assertTrue(!plain.hasEffect(MobEffects.GLOWING), "unmarked enemy does not glow");
+        helper.succeed();
+    }
+
+    public static void vaultChestHoldsARelic(GameTestHelper helper) {
+        for (String table : List.of("chests/buried_library_vault", "chests/relic_pool")) {
+            ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, Constants.id(table));
+            helper.assertTrue(helper.getLevel().getServer().reloadableRegistries().getLootTable(key) != LootTable.EMPTY, "missing loot table " + table);
+        }
+        helper.succeed();
+    }
+
+    private static void clearSpawnProtection(ServerPlayer player) {
+        try {
+            java.lang.reflect.Field field = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            field.setAccessible(true);
+            field.setInt(player, 0);
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException(exception);
+        }
+    }
+
+    public static void inkGolemSlowsWhatItHits(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+        ServerPlayer player = player(helper);
+        clearSpawnProtection(player);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        io.github.santiagosantofimio.grimoria.entity.InkGolem golem = helper.spawnWithNoFreeWill(ModEntities.INK_GOLEM.get(), new BlockPos(4, 2, 3));
+        helper.assertTrue(golem.getMaxHealth() == 60.0F, "golem has 60 health");
+        golem.doHurtTarget(player);
+        helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "the golem's hit slows the target");
+        helper.assertTrue(player.getHealth() < player.getMaxHealth(), "the golem's hit hurts");
+        helper.succeed();
+    }
+
+    public static void wanderingTomeFiresSparks(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+        ServerPlayer player = player(helper);
+        clearSpawnProtection(player);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        io.github.santiagosantofimio.grimoria.entity.WanderingTome tome = helper.spawnWithNoFreeWill(ModEntities.WANDERING_TOME.get(), new BlockPos(4, 4, 3));
+        helper.assertTrue(tome.getMaxHealth() == 6.0F, "tome has 6 health");
+        tome.shoot(helper.getLevel(), player);
+        helper.assertTrue(player.getHealth() == player.getMaxHealth() - 2.0F, "a spark deals 2 damage");
+        helper.succeed();
+    }
+
+    public static void libraryIsGuarded(GameTestHelper helper) {
+        BlockPos base = helper.absolutePos(new BlockPos(8, 2, 8));
+        BlockPos origin = new BlockPos((base.getX() >> 4 << 4) + 8, 120, (base.getZ() >> 4 << 4) + 8);
+        for (net.minecraft.world.entity.Entity stray : helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(origin).inflate(16, 12, 16))) {
+            stray.discard();
+        }
+        net.minecraft.world.level.levelgen.feature.Feature<?> feature = ModContent.BURIED_LIBRARY.get();
+        ((io.github.santiagosantofimio.grimoria.worldgen.BuriedLibraryFeature) feature).build(helper.getLevel(), helper.getLevel().getRandom(), origin, origin.getY() + 24);
+        net.minecraft.world.phys.AABB room = new net.minecraft.world.phys.AABB(origin).inflate(12, 10, 12);
+        long golems = helper.getLevel().getEntitiesOfClass(io.github.santiagosantofimio.grimoria.entity.InkGolem.class, room).size();
+        long tomes = helper.getLevel().getEntitiesOfClass(io.github.santiagosantofimio.grimoria.entity.WanderingTome.class, room).size();
+        helper.assertTrue(golems == 2, "expected 2 golems, got " + golems);
+        helper.assertTrue(tomes == 4, "expected 4 tomes, got " + tomes);
+        long bosses = helper.getLevel().getEntitiesOfClass(io.github.santiagosantofimio.grimoria.entity.Archivist.class, room).size();
+        helper.assertTrue(bosses == 1, "expected the archivist, got " + bosses);
+        helper.succeed();
+    }
+
+    private static io.github.santiagosantofimio.grimoria.entity.Archivist archivist(GameTestHelper helper) {
+        return helper.spawnWithNoFreeWill(ModEntities.ARCHIVIST.get(), new BlockPos(4, 2, 6));
+    }
+
+    public static void archivistSleepsUntilWoken(GameTestHelper helper) {
+        io.github.santiagosantofimio.grimoria.entity.Archivist boss = archivist(helper);
+        helper.assertTrue(boss.getMaxHealth() == 400.0F, "boss has 400 health");
+        helper.assertTrue(!boss.isAwake(), "boss starts asleep");
+        float before = boss.getHealth();
+        boss.hurt(helper.getLevel().damageSources().magic(), 50.0F);
+        helper.assertTrue(boss.getHealth() == before, "a sleeping boss takes no damage");
+        boss.wake();
+        helper.assertTrue(boss.isAwake(), "wake works");
+        helper.succeed();
+    }
+
+    public static void archivistShieldFavoursItsSchool(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        io.github.santiagosantofimio.grimoria.entity.Archivist boss = archivist(helper);
+        boss.wake();
+        boss.setShield(io.github.santiagosantofimio.grimoria.school.School.FIRE);
+        float before = boss.getHealth();
+        float fire = Combos.strike(player, helper.getLevel(), boss, 10.0F, Element.FIRE);
+        helper.assertTrue(near(fire, 10.0), "matching school deals full damage, got " + fire);
+        helper.assertTrue(near(before - boss.getHealth(), 10.0), "boss lost 10, lost " + (before - boss.getHealth()));
+        boss.invulnerableTime = 0;
+        boss.setHealth(boss.getMaxHealth());
+        float frost = Combos.strike(player, helper.getLevel(), boss, 10.0F, Element.FROST);
+        helper.assertTrue(near(frost, 2.0), "other school deals 20 percent, got " + frost);
+        helper.assertTrue(near(boss.getMaxHealth() - boss.getHealth(), 2.0), "boss lost 2");
+        boss.invulnerableTime = 0;
+        boss.setHealth(boss.getMaxHealth());
+        boss.hurt(helper.getLevel().damageSources().indirectMagic(player, player), 10.0F);
+        helper.assertTrue(near(boss.getMaxHealth() - boss.getHealth(), 2.0), "non-spell damage deals 20 percent");
+        helper.succeed();
+    }
+
+    public static void archivistShieldRotates(GameTestHelper helper) {
+        io.github.santiagosantofimio.grimoria.entity.Archivist boss = archivist(helper);
+        boss.wake();
+        boss.setShield(io.github.santiagosantofimio.grimoria.school.School.FIRE);
+        helper.assertTrue(boss.rotateShield() == io.github.santiagosantofimio.grimoria.school.School.FROST, "fire then frost");
+        helper.assertTrue(boss.rotateShield() == io.github.santiagosantofimio.grimoria.school.School.ARCANE, "frost then arcane");
+        helper.assertTrue(boss.rotateShield() == io.github.santiagosantofimio.grimoria.school.School.FIRE, "arcane then fire");
+        helper.assertTrue(boss.shieldMultiplier(Element.LIGHTNING) == 0.2 && boss.shieldMultiplier(Element.FIRE) == 1.0, "multipliers follow the shield");
+        helper.succeed();
+    }
+
+    public static void archivistPhasesFollowHealth(GameTestHelper helper) {
+        io.github.santiagosantofimio.grimoria.entity.Archivist boss = archivist(helper);
+        helper.assertTrue(boss.phase() == 1, "full health is phase 1");
+        boss.setHealth(boss.getMaxHealth() * 0.5F);
+        helper.assertTrue(boss.phase() == 2, "half health is phase 2");
+        boss.setHealth(boss.getMaxHealth() * 0.2F);
+        helper.assertTrue(boss.phase() == 3, "low health is phase 3");
+        helper.succeed();
+    }
+
+    public static void censorshipSilencesOnlyTheChosenSpell(GameTestHelper helper) {
+        ServerPlayer player = armed(helper, ModRegistries.APPRENTICE_WAND.get(), "fire_dart", "remedy");
+        io.github.santiagosantofimio.grimoria.spell.Censorship.silence(player, "fire_dart", helper.getLevel().getGameTime() + 160);
+        Zombie zombie = zombie(helper, 4, 6);
+        cast(helper, player);
+        helper.assertTrue(zombie.getHealth() == zombie.getMaxHealth(), "silenced spell does not fire");
+        helper.assertTrue(Math.abs(mana(helper, player) - ManaPool.DEFAULT_MAX) < 0.5, "silenced cast costs nothing");
+        io.github.santiagosantofimio.grimoria.spell.Censorship.clear();
+        helper.succeed();
+    }
+
     public static void lootAndRecipeDataIsLoaded(GameTestHelper helper) {
-        for (String table : List.of("entities/wisp", "entities/rogue_mage", "entities/grimoire_warden", "chests/ruined_tower", "chests/tome_pool", "blocks/moonbloom_crop")) {
+        for (String table : List.of("entities/wisp", "entities/rogue_mage", "entities/grimoire_warden", "entities/wandering_tome", "entities/ink_golem", "entities/archivist", "chests/ruined_tower", "chests/buried_library", "chests/tome_pool", "blocks/moonbloom_crop")) {
             ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, Constants.id(table));
             helper.assertTrue(helper.getLevel().getServer().reloadableRegistries().getLootTable(key) != LootTable.EMPTY, "missing loot table " + table);
         }

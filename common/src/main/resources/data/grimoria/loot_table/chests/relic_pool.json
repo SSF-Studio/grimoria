@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "grimoria:archivist_quill"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "grimoria:lens_of_truth"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "grimoria:silver_bookmark"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "grimoria:bottomless_inkwell"
+        }
+      ]
+    }
+  ]
+}
