@@ -1,0 +1,32 @@
+{
+    "display": {
+        "icon": {
+            "id": "grimoria:lens_of_truth"
+        },
+        "title": {
+            "translate": "advancements.grimoria.archivist.title"
+        },
+        "description": {
+            "translate": "advancements.grimoria.archivist.description"
+        },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "killed": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "entity": {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "minecraft:entity_type": "grimoria:archivist"
+                    }
+                }
+            }
+        }
+    },
+    "parent": "grimoria:warden"
+}

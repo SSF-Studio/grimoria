@@ -1,0 +1,68 @@
+{
+    "display": {
+        "icon": {
+            "id": "grimoria:silver_bookmark"
+        },
+        "title": {
+            "translate": "advancements.grimoria.relic.title"
+        },
+        "description": {
+            "translate": "advancements.grimoria.relic.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "archivist_quill": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "grimoria:archivist_quill"
+                    }
+                ]
+            }
+        },
+        "lens_of_truth": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "grimoria:lens_of_truth"
+                    }
+                ]
+            }
+        },
+        "silver_bookmark": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "grimoria:silver_bookmark"
+                    }
+                ]
+            }
+        },
+        "bottomless_inkwell": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "grimoria:bottomless_inkwell"
+                    }
+                ]
+            }
+        }
+    },
+    "parent": "grimoria:altar",
+    "requirements": [
+        [
+            "archivist_quill",
+            "lens_of_truth",
+            "silver_bookmark",
+            "bottomless_inkwell"
+        ]
+    ]
+}

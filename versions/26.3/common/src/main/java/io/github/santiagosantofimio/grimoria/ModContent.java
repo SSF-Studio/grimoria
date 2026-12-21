@@ -18,11 +18,17 @@ import io.github.santiagosantofimio.grimoria.item.ElixirItem;
 import io.github.santiagosantofimio.grimoria.item.GrimoireItem;
 import io.github.santiagosantofimio.grimoria.item.LoreItem;
 import io.github.santiagosantofimio.grimoria.item.MageArmorItem;
+import io.github.santiagosantofimio.grimoria.item.RelicItem;
+import io.github.santiagosantofimio.grimoria.item.RelicType;
 import io.github.santiagosantofimio.grimoria.item.SchoolEmblemItem;
 import io.github.santiagosantofimio.grimoria.item.WandItem;
 import io.github.santiagosantofimio.grimoria.item.WandTier;
+import io.github.santiagosantofimio.grimoria.item.RelicItem;
+import io.github.santiagosantofimio.grimoria.item.RelicType;
+import io.github.santiagosantofimio.grimoria.worldgen.BuriedLibraryFeature;
 import io.github.santiagosantofimio.grimoria.platform.Services;
 import io.github.santiagosantofimio.grimoria.school.School;
+import io.github.santiagosantofimio.grimoria.worldgen.BuriedLibraryFeature;
 import io.github.santiagosantofimio.grimoria.worldgen.RuinedTowerFeature;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
@@ -105,11 +111,26 @@ public final class ModContent {
             () -> new SpawnEggItem(props("wisp_spawn_egg").spawnEgg(ModEntities.WISP.get())));
     public static final Supplier<Item> ROGUE_MAGE_SPAWN_EGG = item("rogue_mage_spawn_egg",
             () -> new SpawnEggItem(props("rogue_mage_spawn_egg").spawnEgg(ModEntities.ROGUE_MAGE.get())));
+    public static final Supplier<Item> ARCHIVIST_QUILL = relic(RelicType.QUILL);
+    public static final Supplier<Item> LENS_OF_TRUTH = relic(RelicType.LENS);
+    public static final Supplier<Item> SILVER_BOOKMARK = relic(RelicType.BOOKMARK);
+    public static final Supplier<Item> BOTTOMLESS_INKWELL = relic(RelicType.INKWELL);
+
     public static final Supplier<Item> GRIMOIRE_WARDEN_SPAWN_EGG = item("grimoire_warden_spawn_egg",
             () -> new SpawnEggItem(props("grimoire_warden_spawn_egg").spawnEgg(ModEntities.GRIMOIRE_WARDEN.get())));
 
+    public static final Supplier<Item> WANDERING_TOME_SPAWN_EGG = item("wandering_tome_spawn_egg",
+            () -> new SpawnEggItem(props("wandering_tome_spawn_egg").spawnEgg(ModEntities.WANDERING_TOME.get())));
+    public static final Supplier<Item> INK_GOLEM_SPAWN_EGG = item("ink_golem_spawn_egg",
+            () -> new SpawnEggItem(props("ink_golem_spawn_egg").spawnEgg(ModEntities.INK_GOLEM.get())));
+    public static final Supplier<Item> ARCHIVIST_SPAWN_EGG = item("archivist_spawn_egg",
+            () -> new SpawnEggItem(props("archivist_spawn_egg").spawnEgg(ModEntities.ARCHIVIST.get())));
+
     public static final Supplier<MapCodec<RuinedTowerFeature>> RUINED_TOWER = Services.REGISTRAR.register(
             BuiltInRegistries.FEATURE_TYPE, Constants.id("ruined_tower"), () -> RuinedTowerFeature.CODEC);
+
+    public static final Supplier<MapCodec<BuriedLibraryFeature>> BURIED_LIBRARY = Services.REGISTRAR.register(
+            BuiltInRegistries.FEATURE_TYPE, Constants.id("buried_library"), () -> BuriedLibraryFeature.CODEC);
 
     private ModContent() {
     }
@@ -134,6 +155,10 @@ public final class ModContent {
         Supplier<Block> block = Services.REGISTRAR.register(BuiltInRegistries.BLOCK, Constants.id(name), factory);
         item(name, () -> new BlockItem(block.get(), props(name).useBlockDescriptionPrefix()));
         return block;
+    }
+
+    private static Supplier<Item> relic(RelicType type) {
+        return item(type.itemId(), () -> new RelicItem(props(type.itemId()).stacksTo(1).rarity(Rarity.RARE), type));
     }
 
     private static Supplier<Item> item(String name, Supplier<Item> factory) {

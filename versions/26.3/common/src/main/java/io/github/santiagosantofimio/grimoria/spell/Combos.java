@@ -1,6 +1,14 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
+import io.github.santiagosantofimio.grimoria.entity.Archivist;
+import io.github.santiagosantofimio.grimoria.item.RelicType;
+import io.github.santiagosantofimio.grimoria.item.Relics;
+import io.github.santiagosantofimio.grimoria.mana.ManaPool;
+import io.github.santiagosantofimio.grimoria.mana.ManaStorage;
+import io.github.santiagosantofimio.grimoria.mana.ManaSync;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -114,9 +122,29 @@ public final class Combos {
             spark(level, target, ParticleTypes.WITCH);
             level.playSound(null, target.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 0.6F);
         }
+        if (multiplier != 1.0 && Relics.has(caster, RelicType.BOOKMARK)) {
+            ManaPool pool = ManaStorage.get(level).poolOf(caster);
+            pool.restore(GrimoriaConfig.get().bookmarkManaPerCombo());
+            ManaSync.send(caster, pool);
+        }
         float damage = (float) (base * multiplier);
+        if (target instanceof Archivist boss) {
+            damage *= (float) boss.shieldMultiplier(element);
+            boss.beginSpellHit();
+            target.hurt(level.damageSources().indirectMagic(caster, caster), damage);
+            boss.endSpellHit();
+            return damage;
+        }
         target.hurt(level.damageSources().indirectMagic(caster, caster), damage);
         return damage;
+    }
+
+    public static void revealNearby(ServerPlayer caster, ServerLevel level) {
+        double range = GrimoriaConfig.get().lensRange();
+        int ticks = GrimoriaConfig.get().lensGlowTicks();
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(range), e -> e != caster && (isChilled(e) || isMarked(e)))) {
+            entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, ticks, 0, false, false));
+        }
     }
 
     private static void announce(ServerPlayer caster, Kind kind) {
