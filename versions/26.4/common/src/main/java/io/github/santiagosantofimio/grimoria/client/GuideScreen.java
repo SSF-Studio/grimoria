@@ -155,7 +155,7 @@ public class GuideScreen extends Screen implements GuideCanvas {
                         List.of(stack(ModContent.WISP_ESSENCE))));
                 pages.add(GuidePages.creature("rogue_mage", creature(() -> ModEntities.ROGUE_MAGE.get().create(minecraft.level, EntitySpawnReason.LOAD)), 29.0F, 0.0F,
                         List.of(stack(ModRegistries.ARCANE_DUST), stack(ModContent.MAGE_CLOTH), stack(ModRegistries.SPELL_TOME))));
-                pages.add(GuidePages.creature("wandering_tome", creature(() -> ModEntities.WANDERING_TOME.get().create(minecraft.level, EntitySpawnReason.LOAD)), 60.0F, 0.3F,
+                pages.add(GuidePages.creature("wandering_tome", creature(() -> ModEntities.WANDERING_TOME.get().create(minecraft.level, EntitySpawnReason.LOAD)), 42.0F, 0.3F,
                         List.of(stack(() -> net.minecraft.world.item.Items.BOOK), stack(ModRegistries.ARCANE_DUST))));
                 pages.add(GuidePages.creature("ink_golem", creature(() -> ModEntities.INK_GOLEM.get().create(minecraft.level, EntitySpawnReason.LOAD)), 20.0F, 0.0F,
                         List.of(stack(() -> net.minecraft.world.item.Items.INK_SAC), stack(ModRegistries.ARCANE_DUST), stack(ModRegistries.ETHER_SHARD))));
