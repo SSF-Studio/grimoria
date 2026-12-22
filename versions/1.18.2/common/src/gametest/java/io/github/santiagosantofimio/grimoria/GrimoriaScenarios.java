@@ -532,6 +532,18 @@ public final class GrimoriaScenarios {
         helper.succeed();
     }
 
+    public static void archivistBarAppearsOnWaking(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        io.github.santiagosantofimio.grimoria.entity.Archivist boss = archivist(helper);
+        boss.startSeenByPlayer(player);
+        check(helper, !boss.showsBarTo(player), "a sleeping boss shows no bar");
+        boss.wake();
+        check(helper, boss.showsBarTo(player), "waking shows the bar to players already nearby");
+        boss.stopSeenByPlayer(player);
+        check(helper, !boss.showsBarTo(player), "leaving hides the bar");
+        helper.succeed();
+    }
+
     public static void archivistShieldFavoursItsSchool(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         io.github.santiagosantofimio.grimoria.entity.Archivist boss = archivist(helper);
