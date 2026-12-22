@@ -6,8 +6,8 @@
     "description": "${description}",
     "authors": ["${mod_author}"],
     "contact": {
-        "homepage": "https://github.com/santiagosantofimio/grimoria",
-        "sources": "https://github.com/santiagosantofimio/grimoria"
+        "homepage": "https://github.com/SSF-Studio/grimoria",
+        "sources": "https://github.com/SSF-Studio/grimoria"
     },
     "license": "${license}",
     "environment": "*",
