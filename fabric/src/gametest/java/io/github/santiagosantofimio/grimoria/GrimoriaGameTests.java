@@ -187,6 +187,11 @@ public class GrimoriaGameTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public static void archivistBarAppearsOnWaking(GameTestHelper helper) {
+        GrimoriaScenarios.archivistBarAppearsOnWaking(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public static void archivistShieldFavoursItsSchool(GameTestHelper helper) {
         GrimoriaScenarios.archivistShieldFavoursItsSchool(helper);
     }
