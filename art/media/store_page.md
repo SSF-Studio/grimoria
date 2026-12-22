@@ -109,6 +109,22 @@ Sharing the mod, reporting bugs and suggesting spells on Discord helps just as m
 
 Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas, una biblioteca enterrada, cuatro reliquias y dos jefes. El mod se ve en español si tu juego está en español.
 
+## Version 1.4.1 changelog
+
+- New models and textures for the Wandering Tome, the Ink Golem and the Archivist.
+- New spawn eggs for the three creatures from 1.21.11. On older versions, the Archivist's egg has new colours to match its robe.
+- The Wandering Tome now fits its page in the Grimoire.
+- Fixed the Archivist's boss bar not showing when it wakes up.
+- The project now belongs to SSF Studio, with updated author and links.
+
+---
+
+- Modelos y texturas nuevos para el Tomo errante, el Gólem de tinta y el Archivista.
+- Huevos de aparición nuevos para las tres criaturas desde 1.21.11. En versiones anteriores, el del Archivista cambia de color para combinar con su túnica.
+- El Tomo errante ya cabe en su página del Grimorio.
+- Corregida la barra del Archivista, que no aparecía al despertarlo.
+- El proyecto pasa a SSF Studio, con autor y enlaces actualizados.
+
 ## Version 1.4.0 changelog
 
 - Buried library: an underground structure with a hall, shaft and four chests.

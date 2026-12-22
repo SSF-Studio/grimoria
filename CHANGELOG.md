@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.1
+
+### Cambios
+
+- Modelos y texturas nuevos para el Tomo errante, el Gólem de tinta y el Archivista.
+- Huevos de aparición nuevos para las tres criaturas desde 1.21.11. En las versiones anteriores, el del Archivista cambia de color para combinar con su túnica.
+- La página del Tomo errante en el Grimorio ajusta el tamaño de la criatura.
+- El proyecto pasa a SSF Studio: cambian el autor y los enlaces del mod.
+
+### Correcciones
+
+- La barra del Archivista aparece en cuanto despierta. Antes solo salía si te alejabas y volvías.
+
 ## 1.4.0
 
 ### Nuevo
