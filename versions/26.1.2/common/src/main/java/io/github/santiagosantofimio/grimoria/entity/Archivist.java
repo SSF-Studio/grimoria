@@ -91,6 +91,7 @@ public class Archivist extends Monster implements RangedAttackMob {
         xpReward = 250;
         setPersistenceRequired();
         setNoAi(true);
+        bossBar.setVisible(false);
         if (!level.isClientSide()) {
             double health = GrimoriaConfig.get().archivistHealth();
             getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
@@ -131,6 +132,7 @@ public class Archivist extends Monster implements RangedAttackMob {
             return;
         }
         awake = true;
+        bossBar.setVisible(true);
         setNoAi(false);
         shieldTimer = shieldInterval();
         setShield(School.FIRE);
@@ -370,12 +372,14 @@ public class Archivist extends Monster implements RangedAttackMob {
         return runes.size();
     }
 
+    public boolean showsBarTo(ServerPlayer player) {
+        return bossBar.isVisible() && bossBar.getPlayers().contains(player);
+    }
+
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
-        if (awake) {
-            bossBar.addPlayer(player);
-        }
+        bossBar.addPlayer(player);
     }
 
     @Override
@@ -397,6 +401,7 @@ public class Archivist extends Monster implements RangedAttackMob {
         awake = tag.getBooleanOr(AWAKE, false);
         golemsCalled = tag.getBooleanOr(GOLEMS, false);
         setNoAi(!awake);
+        bossBar.setVisible(awake);
         shieldTimer = shieldInterval();
         updateBossName();
     }
