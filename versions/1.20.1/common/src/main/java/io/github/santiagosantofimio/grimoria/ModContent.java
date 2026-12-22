@@ -117,7 +117,7 @@ public final class ModContent {
     public static final Supplier<Item> INK_GOLEM_SPAWN_EGG = item("ink_golem_spawn_egg",
             () -> Services.PLATFORM.spawnEgg(ModEntities.INK_GOLEM::get, 0x24243E, 0xBE6EFF, new Item.Properties()));
     public static final Supplier<Item> ARCHIVIST_SPAWN_EGG = item("archivist_spawn_egg",
-            () -> Services.PLATFORM.spawnEgg(ModEntities.ARCHIVIST::get, 0xE8DCC0, 0x8A4FD0, new Item.Properties()));
+            () -> Services.PLATFORM.spawnEgg(ModEntities.ARCHIVIST::get, 0x266B6E, 0xDEAA40, new Item.Properties()));
 
     public static final Supplier<Feature<NoneFeatureConfiguration>> RUINED_TOWER = Services.REGISTRAR.register(
             BuiltInRegistries.FEATURE, Constants.id("ruined_tower"), () -> new RuinedTowerFeature(NoneFeatureConfiguration.CODEC));
