@@ -186,6 +186,11 @@ public class GrimoriaGameTests {
     }
 
     @GameTest
+    public void archivistBarAppearsOnWaking(GameTestHelper helper) {
+        GrimoriaScenarios.archivistBarAppearsOnWaking(helper);
+    }
+
+    @GameTest
     public void archivistShieldFavoursItsSchool(GameTestHelper helper) {
         GrimoriaScenarios.archivistShieldFavoursItsSchool(helper);
     }
