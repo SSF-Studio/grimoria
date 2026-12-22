@@ -109,6 +109,14 @@ Sharing the mod, reporting bugs and suggesting spells on Discord helps just as m
 
 Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas, una biblioteca enterrada, cuatro reliquias y dos jefes. El mod se ve en español si tu juego está en español.
 
+## Version 1.4.2 changelog
+
+- New icons for the four relics: Archivist's Quill, Lens of Truth, Silver Bookmark and Bottomless Inkwell.
+
+---
+
+- Iconos nuevos para las cuatro reliquias: Pluma del archivista, Lente de la verdad, Marcapáginas de plata y Tintero sin fondo.
+
 ## Version 1.4.1 changelog
 
 - New models and textures for the Wandering Tome, the Ink Golem and the Archivist.

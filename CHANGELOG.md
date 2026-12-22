@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.2
+
+### Cambios
+
+- Iconos nuevos para las cuatro reliquias: Pluma del archivista, Lente de la verdad, Marcapáginas de plata y Tintero sin fondo.
+
 ## 1.4.1
 
 ### Cambios
