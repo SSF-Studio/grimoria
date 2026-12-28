@@ -4,6 +4,8 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import com.google.gson.JsonElement;
 import net.minecraft.client.gui.GuiPipeline;
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarType;
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarLevels;
 import com.mojang.math.Axis;
 import io.github.santiagosantofimio.grimoria.Constants;
 import io.github.santiagosantofimio.grimoria.ModContent;
@@ -91,18 +93,19 @@ public final class GuidePages {
         return (graphics, canvas, x, y) -> {
             Font font = canvas.font();
             heading(graphics, font, Component.translatable("guide.grimoria.contents"), x, y);
+            int row = 144 / Math.max(4, (chapters.size() + 1) / 2);
             for (int i = 0; i < chapters.size(); i++) {
                 int cellX = x + i % 2 * 62;
-                int cellY = y + 18 + i / 2 * 36;
-                boolean hovered = canvas.hovering(cellX, cellY, 62, 36);
+                int cellY = y + 18 + i / 2 * row;
+                boolean hovered = canvas.hovering(cellX, cellY, 62, row);
                 if (hovered) {
-                    graphics.fill(cellX + 2, cellY, cellX + 60, cellY + 35, 0x305B2C86);
+                    graphics.fill(cellX + 2, cellY, cellX + 60, cellY + row - 1, 0x305B2C86);
                 }
-                art(graphics, chapters.get(i), cellX + 18, cellY + (hovered ? -1 : 1), 26);
+                art(graphics, chapters.get(i), cellX + 31 - (row - 10) / 2, cellY + (hovered ? -1 : 1), row - 10);
                 Component title = Component.translatable("guide.grimoria." + chapters.get(i) + ".title");
-                graphics.text(font, title, cellX + 31 - font.width(title) / 2, cellY + 27, hovered ? ACCENT : INK, false);
+                graphics.text(font, title, cellX + 31 - font.width(title) / 2, cellY + row - 9, hovered ? ACCENT : INK, false);
                 int target = i;
-                canvas.link(cellX, cellY, 62, 36, () -> canvas.goToChapter(target));
+                canvas.link(cellX, cellY, 62, row, () -> canvas.goToChapter(target));
             }
         };
     }
@@ -307,17 +310,47 @@ public final class GuidePages {
         };
     }
 
-    private static void portrait(GuiGraphicsExtractor graphics, GuideCanvas canvas, LivingEntity shown, int middle, int y, float scale, float rise,
-                                 Quaternionf upright) {
+    public static GuidePage familiar(FamiliarType type, Supplier<LivingEntity> entity) {
+        return (graphics, canvas, x, y) -> {
+            Font font = canvas.font();
+            LivingEntity shown = entity.get();
+            heading(graphics, font, Component.translatable("entity.grimoria." + type.entityId()), x, y);
+            int middle = x + GuidePage.WIDTH / 2;
+            graphics.fill(x + 8, y + 18, x + GuidePage.WIDTH - 8, y + 74, 0x30795A36);
+            graphics.fill(middle - 18, y + 68, middle + 18, y + 71, 0x40000000);
+            if (shown != null) {
+                portrait(graphics, canvas, shown, middle, y + 18, y + 74, y + 69, 40.0F, type == FamiliarType.GOLEM ? 0.0F : 0.35F);
+            }
+            int rowY = y + 80;
+            for (int level = 1; level <= FamiliarLevels.MAX_LEVEL; level++) {
+                graphics.text(font, Integer.toString(level), x + 1, rowY, ACCENT, false);
+                List<FormattedCharSequence> lines = font.split(Component.translatable("guide.grimoria.familiar." + type.id() + "." + level), GuidePage.WIDTH - 12);
+                for (FormattedCharSequence line : lines) {
+                    graphics.text(font, line, x + 11, rowY, INK, false);
+                    rowY += LINE;
+                }
+                rowY += 5;
+            }
+        };
+    }
+
+    private static void portrait(GuiGraphicsExtractor graphics, GuideCanvas canvas, LivingEntity shown, int middle, int top, int bottom, int feet,
+                                 float scale, float rise) {
+        float turn = 180.0F + Mth.sin(Util.getMillis() / 1400.0F) * 35.0F;
+        shown.yBodyRot = turn;
+        shown.setYRot(turn);
+        shown.yHeadRot = turn;
+        shown.yHeadRotO = turn;
+        shown.tickCount = (int) (Util.getMillis() / 50L);
+        Quaternionf upright = new Quaternionf().rotateZ(Mth.PI).mul(Axis.XP.rotationDegrees(-6.0F));
         EntityRenderer<? super LivingEntity, ?> renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(shown);
         EntityRenderState state = renderer.createRenderState(shown, 1.0F);
         state.lightCoords = 15728880;
         state.shadowPieces.clear();
         state.outlineColor = 0;
-        float zoom = canvas.zoom();
-        Vector3f offset = new Vector3f(0.0F, 31.0F / scale - rise, 0.0F);
-        graphics.entity(state, scale * zoom, offset, upright, null,
-                canvas.screenX(middle - 58), canvas.screenY(y + 18), canvas.screenX(middle + 58), canvas.screenY(y + 90));
+        Vector3f offset = new Vector3f(0.0F, (feet - (top + bottom) / 2.0F) / scale - rise, 0.0F);
+        graphics.entity(state, scale * canvas.zoom(), offset, upright, null,
+                canvas.screenX(middle - 58), canvas.screenY(top), canvas.screenX(middle + 58), canvas.screenY(bottom));
     }
 
     public static GuidePage creature(String key, Supplier<LivingEntity> entity, float scale, float rise, List<Supplier<ItemStack>> drops) {
@@ -329,14 +362,7 @@ public final class GuidePages {
             graphics.fill(x + 8, y + 18, x + GuidePage.WIDTH - 8, y + 90, 0x30795A36);
             graphics.fill(middle - 24, y + 84, middle + 24, y + 87, 0x40000000);
             if (shown != null) {
-                float turn = 180.0F + Mth.sin(Util.getMillis() / 1400.0F) * 35.0F;
-                shown.yBodyRot = turn;
-                shown.setYRot(turn);
-                shown.yHeadRot = turn;
-                shown.yHeadRotO = turn;
-                shown.tickCount = (int) (Util.getMillis() / 50L);
-                Quaternionf upright = new Quaternionf().rotateZ(Mth.PI).mul(Axis.XP.rotationDegrees(-6.0F));
-                portrait(graphics, canvas, shown, middle, y, scale, rise, upright);
+                portrait(graphics, canvas, shown, middle, y + 18, y + 90, y + 85, scale, rise);
                 centered(graphics, font, Component.translatable("guide.grimoria.health", (int) shown.getMaxHealth()), x, y + 93, 0xFF9B2C3F);
             }
             List<FormattedCharSequence> lines = font.split(Component.translatable("guide.grimoria." + key + ".text"), GuidePage.WIDTH);

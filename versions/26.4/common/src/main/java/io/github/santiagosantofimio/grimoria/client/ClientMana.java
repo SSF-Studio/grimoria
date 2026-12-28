@@ -60,9 +60,8 @@ public final class ClientMana {
         }
         long elapsed = Math.max(0L, minecraft.level.getGameTime() - syncedAtTick);
         double regen = regenPerTick + (minecraft.player == null ? 0.0 : MageGear.regenBonus(minecraft.player, tuned(1, MageGear.REGEN_PER_PIECE)));
-        if (minecraft.player != null && Relics.has(minecraft.player, RelicType.INKWELL)) {
-            regen *= 1.25;
-        }
+        boolean inkwell = minecraft.player != null && Relics.has(minecraft.player, RelicType.INKWELL);
+        regen *= (inkwell ? 1.25 : 1.0) + ClientFamiliar.regenBonus();
         return Math.min(max(), mana + elapsed * regen);
     }
 
@@ -76,5 +75,6 @@ public final class ClientMana {
 
     public static void reset() {
         known = false;
+        ClientFamiliar.reset();
     }
 }

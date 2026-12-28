@@ -89,6 +89,9 @@ public final class ModContent {
     public static final Supplier<Item> MAGE_CLOTH = item("mage_cloth", () -> new LoreItem(props("mage_cloth")));
     public static final Supplier<Item> WISP_ESSENCE = item("wisp_essence", () -> new LoreItem(props("wisp_essence")));
     public static final Supplier<Item> ARCANE_SEAL = item("arcane_seal", () -> new LoreItem(props("arcane_seal").stacksTo(16).rarity(Rarity.RARE)));
+    public static final Supplier<Item> BINDING_SEAL = item("binding_seal", () -> new LoreItem(props("binding_seal").stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final Supplier<Item> LIVING_PAGE = item("living_page", () -> new LoreItem(props("living_page").rarity(Rarity.UNCOMMON)));
+    public static final Supplier<Item> LIVING_INK = item("living_ink", () -> new LoreItem(props("living_ink").rarity(Rarity.UNCOMMON)));
     public static final Supplier<Item> ARCANE_HEART = item("arcane_heart", () -> new LoreItem(props("arcane_heart").rarity(Rarity.EPIC).fireResistant()));
 
     public static final Supplier<Item> EMBER_CORE = core(CoreType.EMBER);

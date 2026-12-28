@@ -2,6 +2,11 @@ package io.github.santiagosantofimio.grimoria;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
+import io.github.santiagosantofimio.grimoria.entity.Familiar;
+import io.github.santiagosantofimio.grimoria.entity.FamiliarWisp;
+import io.github.santiagosantofimio.grimoria.entity.FamiliarTome;
+import io.github.santiagosantofimio.grimoria.entity.FamiliarGolem;
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarType;
 import io.github.santiagosantofimio.grimoria.entity.GrimoireWarden;
 import io.github.santiagosantofimio.grimoria.entity.WanderingTome;
 import io.github.santiagosantofimio.grimoria.entity.InkGolem;
@@ -38,6 +43,15 @@ public final class ModEntities {
     public static final Supplier<EntityType<Archivist>> ARCHIVIST = register("archivist",
             () -> EntityType.Builder.of(Archivist::new, MobCategory.MONSTER).sized(0.9F, 2.8F).clientTrackingRange(10).fireImmune().build(key("archivist")));
 
+    public static final Supplier<EntityType<FamiliarWisp>> FAMILIAR_WISP = register("familiar_wisp",
+            () -> EntityType.Builder.of(FamiliarWisp::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(8).noSave().noSummon().build(key("familiar_wisp")));
+
+    public static final Supplier<EntityType<FamiliarTome>> FAMILIAR_TOME = register("familiar_tome",
+            () -> EntityType.Builder.of(FamiliarTome::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).noSave().noSummon().build(key("familiar_tome")));
+
+    public static final Supplier<EntityType<FamiliarGolem>> FAMILIAR_GOLEM = register("familiar_golem",
+            () -> EntityType.Builder.of(FamiliarGolem::new, MobCategory.MISC).sized(0.7F, 1.1F).clientTrackingRange(8).noSave().noSummon().build(key("familiar_golem")));
+
     private ModEntities() {
     }
 
@@ -51,6 +65,17 @@ public final class ModEntities {
         consumer.accept(WANDERING_TOME.get(), WanderingTome.createAttributes());
         consumer.accept(INK_GOLEM.get(), InkGolem.createAttributes());
         consumer.accept(ARCHIVIST.get(), Archivist.createAttributes());
+        consumer.accept(FAMILIAR_WISP.get(), FamiliarWisp.createAttributes());
+        consumer.accept(FAMILIAR_TOME.get(), FamiliarTome.createAttributes());
+        consumer.accept(FAMILIAR_GOLEM.get(), FamiliarGolem.createAttributes());
+    }
+
+    public static EntityType<? extends Familiar> familiar(FamiliarType type) {
+        return switch (type) {
+            case WISP -> FAMILIAR_WISP.get();
+            case TOME -> FAMILIAR_TOME.get();
+            case GOLEM -> FAMILIAR_GOLEM.get();
+        };
     }
 
     private static ResourceKey<EntityType<?>> key(String name) {

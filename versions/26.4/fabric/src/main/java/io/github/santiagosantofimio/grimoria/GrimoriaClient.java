@@ -1,6 +1,9 @@
 package io.github.santiagosantofimio.grimoria;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import io.github.santiagosantofimio.grimoria.network.FamiliarSyncPayload;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.client.ClientFamiliar;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,6 +37,7 @@ public class GrimoriaClient implements ClientModInitializer {
     public void onInitializeClient() {
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, ResourceKey.create(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(ModRegistries.ALTAR_MENU.get())), (MenuScreens.ScreenConstructor<AltarMenu, AltarScreen>) AltarScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(ManaSyncPayload.TYPE, (payload, context) -> ClientMana.onSync(payload));
+        ClientPlayNetworking.registerGlobalReceiver(FamiliarSyncPayload.TYPE, (payload, context) -> ClientFamiliar.onSync(payload));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientMana.reset());
         HudElementRegistry.addLast(Constants.id("mana_hud"), graphics -> ManaHud.render(graphics));
         ClientEntities.renderers(new ClientEntities.RendererSink() {
@@ -49,10 +53,16 @@ public class GrimoriaClient implements ClientModInitializer {
             }
         });
         KeyMappingHelper.registerKeyMapping(ModKeys.CYCLE_SPELL);
+        KeyMappingHelper.registerKeyMapping(ModKeys.FAMILIAR);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (ModKeys.CYCLE_SPELL.consumeClick()) {
                 if (client.player != null) {
                     ClientPlayNetworking.send(CycleSpellPayload.INSTANCE);
+                }
+            }
+            while (ModKeys.FAMILIAR.consumeClick()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(FamiliarKeyPayload.INSTANCE);
                 }
             }
         });
