@@ -13,6 +13,7 @@ neoForge {
         minecraftVersion = parchment_minecraft
         mappingsVersion = parchment_version
     }
+    addModdingDependenciesTo(sourceSets.test)
 }
 
 configurations {

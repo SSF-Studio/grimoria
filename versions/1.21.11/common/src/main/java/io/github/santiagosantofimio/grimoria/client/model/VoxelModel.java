@@ -4,11 +4,8 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.core.Direction;
-import org.joml.Vector3f;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,23 +30,13 @@ public class VoxelModel extends EntityModel<VoxelRenderState> {
     }
 
     private static ModelPart bake(VoxelMesh.Part part, boolean glowOnly) {
-        List<ModelPart.Cube> cubes = new ArrayList<>();
+        List<VoxelMesh.Quad> quads = new ArrayList<>();
         for (VoxelMesh.Quad quad : part.quads) {
-            if (glowOnly && !quad.glowing) {
-                continue;
+            if (!glowOnly || quad.glowing) {
+                quads.add(quad);
             }
-            ModelPart.Vertex[] vertices = new ModelPart.Vertex[4];
-            for (int i = 0; i < vertices.length; i++) {
-                float[] values = quad.corners;
-                int at = i * 5;
-                vertices[i] = new ModelPart.Vertex(values[at] - part.pivotX, values[at + 1] - part.pivotY, values[at + 2] - part.pivotZ,
-                        values[at + 3], values[at + 4]);
-            }
-            ModelPart.Cube cube = new ModelPart.Cube(0, 0, 0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 0.0F, false, 1.0F, 1.0F,
-                    EnumSet.of(Direction.UP));
-            cube.polygons[0] = new ModelPart.Polygon(vertices, new Vector3f(quad.normalX, quad.normalY, quad.normalZ));
-            cubes.add(cube);
         }
+        List<ModelPart.Cube> cubes = quads.isEmpty() ? List.of() : List.of(new VoxelCube(part, quads));
         ModelPart baked = new ModelPart(cubes, Map.of());
         baked.setInitialPose(PartPose.offset(part.pivotX, part.pivotY, part.pivotZ));
         baked.resetPose();
