@@ -5,6 +5,7 @@ plugins {
 
 neoForge {
     version = neoforge_version
+    addModdingDependenciesTo(sourceSets.test)
 }
 
 configurations {
