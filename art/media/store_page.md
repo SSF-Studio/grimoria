@@ -2,7 +2,7 @@
 
 ## Summary
 
-Magic wands, sixteen spells, magic schools, combos, creatures, ruined towers, a buried library, two bosses, rituals and an arcane altar.
+Magic wands, sixteen spells, magic schools, combos, familiars, creatures, ruined towers, a buried library, two bosses, rituals and an arcane altar.
 
 ## Description
 
@@ -21,7 +21,7 @@ Grimoria brings magic to your Minecraft world. Mine ether, craft a wand, study s
 - **Roots:** Pins nearby foes to the ground.
 - **Feather Step:** Jump high and fall without harm.
 - **Magnet:** Pulls items and experience to you.
-- **Familiar:** Summons a wisp that fights for you.
+- **Familiar:** Summons a wisp that fights for you, or heals and hastens your active bonded familiar.
 - **Ember Burst:** Detonates embers where you aim and burns everything around.
 - **Ice Lance:** A frozen lance that chills its target.
 - **Arcane Pulse:** A shockwave that hurts and reveals nearby foes.
@@ -76,6 +76,12 @@ Deep underground lies a buried library, marked by a small sign on the surface. A
 - **The Archivist:** Wakes when you come close. His elemental Aegis rotates between fire, frost and arcane; spells of another school and non-spell damage deal only 20%. Three phases, with Censorship that silences your selected spell.
 - **Relics:** Held in the off hand. Archivist's Quill (faster casting), Lens of Truth (shows frozen and marked enemies), Silver Bookmark (combos refund mana) and Bottomless Inkwell (faster mana regeneration).
 
+## Familiars
+
+Bond a Wisp, Tome or small Golem through a ritual at the Arcane Altar. You can bond all three, with one active at a time. The Wisp attacks foes, the Tome boosts mana regeneration, and the Golem defends you. Wandering Tomes and Ink Golems drop the Living Page and Living Ink needed for the Tome and Golem rituals.
+
+Press H to summon or dismiss your familiar. Sneak and press H to switch between bonded familiars. They earn points while fighting beside you, reach level 2 at 40 points and level 3 at 150, and return 60 seconds after falling. Progress survives death and logout. The HUD shows the active familiar, its level and its return timer. The Grimoire has a new chapter for them.
+
 ## Features
 
 - **Illustrated Grimoire:** An in-game guide book with recipes, spells and creatures. You get it the first time you join.
@@ -84,7 +90,7 @@ Deep underground lies a buried library, marked by a small sign on the surface. A
 - **Alchemy:** Grow moonbloom and brew mana elixirs.
 - **Building blocks:** Arcane bricks, ether lamp, ether block and mana obelisk.
 - **Safe for your builds:** No spell breaks blocks or leaves permanent fire, and damage to players is off by default.
-- **Configurable:** Tune mana, tome loot, every spell, ritual and core in `config/grimoria.json`, then apply it with `/grimoria reload`.
+- **Configurable:** Tune mana, tome loot, every spell, ritual, core and familiar in `config/grimoria.json`, then apply it with `/grimoria reload`.
 - **Languages:** English and Spanish.
 
 ## Installation
@@ -107,7 +113,23 @@ Sharing the mod, reporting bugs and suggesting spells on Discord helps just as m
 
 ## Español
 
-Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas, una biblioteca enterrada, cuatro reliquias y dos jefes. El mod se ve en español si tu juego está en español.
+Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, rituales, tres familiares, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas, una biblioteca enterrada, cuatro reliquias y dos jefes. El mod se ve en español si tu juego está en español.
+
+## Version 1.5.0 changelog
+
+- Bond a Wisp, Tome or small Golem with three new rituals and the Binding Seal, Living Page and Living Ink.
+- Summon, dismiss or switch familiars with H. They level up, return after falling and appear in the HUD and a new Grimoire chapter.
+- Two advancements, `/grimoria familiar` and a `familiars` config section.
+- Fixed the eyes and glowing details of the Wandering Tome, Ink Golem and Archivist looking dull on Minecraft 1.21.11, 26.1.2, 26.3 and 26.4.
+- Fixed loot from the library and its creatures ignoring its amounts and drop chances on Minecraft 26.3 and 26.4.
+
+---
+
+- Vincula un fuego fatuo, un tomo o un gólem pequeño con tres rituales nuevos y el Sello de vínculo, la Página viva y la Tinta viva.
+- Llama, guarda o cambia de familiar con H. Suben de nivel, vuelven tras caer y aparecen en el HUD y en un capítulo nuevo del Grimorio.
+- Dos logros, `/grimoria familiar` y sección `familiars` en la configuración.
+- Corregidos los ojos y detalles brillantes del Tomo errante, el Gólem de tinta y el Archivista, que se veían apagados en Minecraft 1.21.11, 26.1.2, 26.3 y 26.4.
+- Corregido el botín de la biblioteca y sus criaturas, que ignoraba cantidades y probabilidades en Minecraft 26.3 y 26.4.
 
 ## Version 1.4.3 changelog
 

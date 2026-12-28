@@ -1,8 +1,8 @@
 # Grimoria
 
-Mod de magia para Minecraft: varitas, dieciséis hechizos, escuelas de magia, un altar arcano, rituales, criaturas, torres en ruinas, una biblioteca enterrada y dos jefes. Funciona en un jugador y en servidores pequeños, y hay que instalarlo en el cliente y en el servidor.
+Mod de magia para Minecraft: varitas, dieciséis hechizos, escuelas de magia, un altar arcano, rituales, familiares, criaturas, torres en ruinas, una biblioteca enterrada y dos jefes. Funciona en un jugador y en servidores pequeños, y hay que instalarlo en el cliente y en el servidor.
 
-Magic mod for Minecraft: wands, sixteen spells, magic schools, an arcane altar, rituals, creatures, ruined towers, a buried library and two bosses. Works in singleplayer and small servers; install it on both client and server.
+Magic mod for Minecraft: wands, sixteen spells, magic schools, an arcane altar, rituals, familiars, creatures, ruined towers, a buried library and two bosses. Works in singleplayer and small servers; install it on both client and server.
 
 ## Contenido
 
@@ -14,6 +14,7 @@ Magic mod for Minecraft: wands, sixteen spells, magic schools, an arcane altar, 
 - **Tomos de hechizo:** se encuentran en cofres de estructuras o se fabrican. Se estudian en el altar arcano para aprender el hechizo.
 - **Altar arcano:** estudia tomos e imbuye hechizos en tus varitas.
 - **Rituales:** pon ofrendas en pedestales alrededor del altar para cambiar el clima, pasar la noche, atraer fuegos fatuos, hacer crecer cultivos o mejorar una túnica.
+- **Familiares:** vincula un fuego fatuo, un tomo o un gólem pequeño con rituales propios. Te acompañan, suben de nivel y puedes llamar o guardar uno con la tecla H.
 - **Núcleos de varita:** brasa, cristal, viento y tiempo. Cada uno da una ventaja y cobra un precio.
 - **Grimorio:** libro guía ilustrado con recetas, hechizos y criaturas. Se entrega al entrar por primera vez.
 - **Criaturas:** fuegos fatuos, hechiceros renegados, tomos errantes, gólems de tinta y los jefes Guardián del Grimorio y Archivista.
@@ -70,6 +71,18 @@ Fabrica cuatro pedestales arcanos y ponlos a dos bloques del altar: norte, sur, 
 
 El maná y las ofrendas solo se gastan si el ritual termina.
 
+## Familiares
+
+Vincula hasta tres familiares con el altar y cuatro pedestales. Solo uno puede estar fuera a la vez. Fabrica el Sello de vínculo con fragmento de éter, polvo arcano y oro. La Página viva la suelta el Tomo errante; la Tinta viva, el Gólem de tinta.
+
+| Familiar | Ofrendas del ritual | Maná | Función |
+| --- | --- | --- | --- |
+| Fuego fatuo | Sello de vínculo, esencia de fuego fatuo, flor lunar, polvo arcano | 60 | Ataca enemigos |
+| Tomo | Sello de vínculo, Página viva, libro, polvo arcano | 60 | Mejora la regeneración de maná |
+| Gólem pequeño | Sello de vínculo, Tinta viva, bloque de éter, polvo arcano | 80 | Atrae a los enemigos y te defiende; desde el nivel 2 los ralentiza |
+
+Pulsa H para llamar o guardar al familiar. Agáchate y pulsa H para cambiar entre los vinculados. Obtienen puntos por enemigos derrotados mientras están fuera: nivel 2 a los 40 puntos y nivel 3 a los 150. Si caen, vuelven tras 60 segundos; el progreso se conserva. El HUD muestra el familiar activo, su nivel y el tiempo restante. El hechizo Familiar cura y acelera al compañero si ya está fuera.
+
 ## Núcleos de varita
 
 Se ponen en la ranura bajo la varita, en el altar.
@@ -97,6 +110,7 @@ El archivo `config/grimoria.json` se crea al primer arranque. Las claves que fal
 | `cores.<id>` | ver archivo | Multiplicadores `power`, `cost`, `range` y `cooldown` de cada núcleo |
 | `schools.<id>` | ver archivo | Multiplicadores `power`, `cost`, `cooldown`, `range` y `manaRegenPerTick` de cada escuela |
 | `combos.<id>` | ver archivo | `multiplier` de cada combo, y `chillTicks`, `markTicks` y `extraTargets` |
+| `familiars` | ver archivo | Niveles, regreso, mejora del hechizo y atributos de cada familiar |
 | `robes.upgradedMana` | 40 | Maná máximo de una prenda urdida |
 | `robes.upgradedRegenPerTick` | 0.04 | Regeneración de una prenda urdida |
 
@@ -110,6 +124,7 @@ Requieren permiso de operador.
 - `/grimoria learn <jugadores> <hechizo>` enseña un hechizo.
 - `/grimoria forget <jugadores> <hechizo>` lo olvida.
 - `/grimoria school <jugadores> <escuela>` fija la escuela (`fire`, `frost`, `arcane` o `none`).
+- `/grimoria familiar <jugadores> <wisp|tome|golem> <1-3>` vincula un familiar con el nivel indicado.
 
 ## Instalación
 

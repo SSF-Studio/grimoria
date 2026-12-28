@@ -1,10 +1,25 @@
 # Changelog
 
+## 1.5.0
+
+### Nuevo
+
+- Tres familiares permanentes: fuego fatuo para atacar, tomo para regenerar maná y gólem pequeño para defenderte. Puedes vincular los tres y tener uno fuera a la vez.
+- Tres rituales de vínculo en el altar, con Sello de vínculo, Página viva y Tinta viva. El Tomo errante y el Gólem de tinta sueltan los materiales nuevos.
+- Tecla H para llamar o guardar al familiar; agachado y H cambia entre los vinculados. Cada uno sube hasta el nivel 3 y vuelve 60 segundos después de caer.
+- HUD del familiar, capítulo nuevo en el Grimorio, dos logros y comando `/grimoria familiar <jugadores> <wisp|tome|golem> <1-3>`.
+- Sección `familiars` en la configuración.
+
+### Correcciones
+
+- Los ojos y los detalles brillantes del Tomo errante, el Gólem de tinta y el Archivista brillan en Minecraft 1.21.11, 26.1.2, 26.3 y 26.4. Antes se veían apagados.
+- En Minecraft 26.3 y 26.4, el botín de la biblioteca, el Tomo errante, el Gólem de tinta y el Archivista respeta sus cantidades y probabilidades. Antes el juego las ignoraba.
+
 ## 1.4.3
 
-### Arreglos
+### Correcciones
 
-- Corregida la invisibilidad de las criaturas de Grimoria con Sodium en Minecraft 1.21.11 y 26.x.
+- Las criaturas del mod se ven bien con Sodium en Minecraft 1.21.11, 26.1.2, 26.3 y 26.4. Antes quedaban casi invisibles y con la textura rota.
 - El mod abre con Fabric en Minecraft 26.4.1. Antes el juego se detenía con un error al iniciar.
 
 ## 1.4.2
