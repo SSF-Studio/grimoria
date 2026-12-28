@@ -1,6 +1,9 @@
 package io.github.santiagosantofimio.grimoria;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import io.github.santiagosantofimio.grimoria.network.FamiliarSyncPayload;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.client.ClientFamiliar;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -32,6 +35,7 @@ public class GrimoriaClient implements ClientModInitializer {
     public void onInitializeClient() {
         MenuScreens.register(ModRegistries.ALTAR_MENU.get(), AltarScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(ManaSyncPayload.TYPE, (payload, context) -> ClientMana.onSync(payload));
+        ClientPlayNetworking.registerGlobalReceiver(FamiliarSyncPayload.TYPE, (payload, context) -> ClientFamiliar.onSync(payload));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientMana.reset());
         HudRenderCallback.EVENT.register((graphics, tickCounter) -> ManaHud.render(graphics));
         ClientEntities.renderers(new ClientEntities.RendererSink() {
@@ -48,10 +52,16 @@ public class GrimoriaClient implements ClientModInitializer {
         });
         BlockRenderLayerMap.putBlock(ModContent.MOONBLOOM_CROP.get(), ChunkSectionLayer.CUTOUT);
         KeyBindingHelper.registerKeyBinding(ModKeys.CYCLE_SPELL);
+        KeyBindingHelper.registerKeyBinding(ModKeys.FAMILIAR);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (ModKeys.CYCLE_SPELL.consumeClick()) {
                 if (client.player != null) {
                     ClientPlayNetworking.send(CycleSpellPayload.INSTANCE);
+                }
+            }
+            while (ModKeys.FAMILIAR.consumeClick()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(FamiliarKeyPayload.INSTANCE);
                 }
             }
         });

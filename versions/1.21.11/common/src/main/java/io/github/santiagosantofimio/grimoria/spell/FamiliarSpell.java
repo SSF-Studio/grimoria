@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
 import net.minecraft.world.entity.EntitySpawnReason;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.config.SpellDefaults;
 import io.github.santiagosantofimio.grimoria.ModEntities;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
@@ -21,6 +22,9 @@ public final class FamiliarSpell extends Spell {
 
     @Override
     public CastResult cast(ServerPlayer caster, ServerLevel level, double power, SpellStats stats) {
+        if (Familiars.empower(caster)) {
+            return CastResult.CAST;
+        }
         boolean alreadyOut = !level.getEntitiesOfClass(Wisp.class, caster.getBoundingBox().inflate(SEARCH_RADIUS),
                 wisp -> wisp.isAlive() && wisp.isOwnedBy(caster.getUUID())).isEmpty();
         Wisp wisp = alreadyOut ? null : ModEntities.WISP.get().create(level, EntitySpawnReason.MOB_SUMMONED);
