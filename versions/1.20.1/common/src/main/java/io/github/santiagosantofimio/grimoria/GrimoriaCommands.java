@@ -1,5 +1,9 @@
 package io.github.santiagosantofimio.grimoria;
 
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarLevels;
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarType;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -34,6 +38,12 @@ public final class GrimoriaCommands {
                                 .then(Commands.argument("spell", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(Spells.ALL.stream().map(Spell::id), builder))
                                         .executes(context -> change(context, true)))))
+                .then(Commands.literal("familiar")
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("familiar", StringArgumentType.word())
+                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(FamiliarType.ALL.stream().map(FamiliarType::id), builder))
+                                        .then(Commands.argument("level", IntegerArgumentType.integer(1, FamiliarLevels.MAX_LEVEL))
+                                                .executes(GrimoriaCommands::familiar)))))
                 .then(Commands.literal("school")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .then(Commands.argument("school", StringArgumentType.word())
@@ -50,6 +60,24 @@ public final class GrimoriaCommands {
         GrimoriaConfig.load();
         context.getSource().sendSuccess(() -> Component.translatable("commands.grimoria.reload"), true);
         return 1;
+    }
+
+    private static int familiar(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        String familiarId = StringArgumentType.getString(context, "familiar");
+        Optional<FamiliarType> type = FamiliarType.byId(familiarId);
+        if (type.isEmpty()) {
+            context.getSource().sendFailure(Component.translatable("commands.grimoria.unknown_familiar", familiarId));
+            return 0;
+        }
+        int level = IntegerArgumentType.getInteger(context, "level");
+        int changed = 0;
+        for (ServerPlayer player : EntityArgument.getPlayers(context, "targets")) {
+            Familiars.bind(player, type.get());
+            Familiars.setPoints(player, type.get(), GrimoriaConfig.get().familiarLevels().pointsFor(level));
+            changed++;
+            context.getSource().sendSuccess(() -> Component.translatable("commands.grimoria.familiar", player.getDisplayName(), Familiars.name(type.get()), level), true);
+        }
+        return changed;
     }
 
     private static int school(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

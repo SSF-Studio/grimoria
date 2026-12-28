@@ -1,5 +1,6 @@
 package io.github.santiagosantofimio.grimoria.platform;
 
+import io.github.santiagosantofimio.grimoria.network.FamiliarSyncPayload;
 import io.github.santiagosantofimio.grimoria.network.ManaSyncPayload;
 import io.github.santiagosantofimio.grimoria.platform.services.INetwork;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
@@ -15,6 +16,15 @@ public class FabricNetwork implements INetwork {
             FriendlyByteBuf buffer = PacketByteBufs.create();
             payload.write(buffer);
             ServerPlayNetworking.send(player, ManaSyncPayload.ID, buffer);
+        }
+    }
+
+    @Override
+    public void sendFamiliarSync(ServerPlayer player, FamiliarSyncPayload payload) {
+        if (ServerPlayNetworking.canSend(player, FamiliarSyncPayload.ID)) {
+            FriendlyByteBuf buffer = PacketByteBufs.create();
+            payload.write(buffer);
+            ServerPlayNetworking.send(player, FamiliarSyncPayload.ID, buffer);
         }
     }
 }

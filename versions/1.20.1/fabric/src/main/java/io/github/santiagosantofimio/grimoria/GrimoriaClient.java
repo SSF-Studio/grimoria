@@ -1,5 +1,8 @@
 package io.github.santiagosantofimio.grimoria;
 
+import io.github.santiagosantofimio.grimoria.network.FamiliarSyncPayload;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.client.ClientFamiliar;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -35,6 +38,10 @@ public class GrimoriaClient implements ClientModInitializer {
             ManaSyncPayload payload = ManaSyncPayload.read(buffer);
             client.execute(() -> ClientMana.onSync(payload));
         });
+        ClientPlayNetworking.registerGlobalReceiver(FamiliarSyncPayload.ID, (client, handler, buffer, sender) -> {
+            FamiliarSyncPayload payload = FamiliarSyncPayload.read(buffer);
+            client.execute(() -> ClientFamiliar.onSync(payload));
+        });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientMana.reset());
         HudRenderCallback.EVENT.register((graphics, tickDelta) -> ManaHud.render(graphics));
         ClientEntities.renderers(new ClientEntities.RendererSink() {
@@ -51,10 +58,16 @@ public class GrimoriaClient implements ClientModInitializer {
         });
         BlockRenderLayerMap.INSTANCE.putBlock(ModContent.MOONBLOOM_CROP.get(), RenderType.cutout());
         KeyBindingHelper.registerKeyBinding(ModKeys.CYCLE_SPELL);
+        KeyBindingHelper.registerKeyBinding(ModKeys.FAMILIAR);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (ModKeys.CYCLE_SPELL.consumeClick()) {
                 if (client.player != null) {
                     ClientPlayNetworking.send(CycleSpellPayload.ID, PacketByteBufs.empty());
+                }
+            }
+            while (ModKeys.FAMILIAR.consumeClick()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(FamiliarKeyPayload.ID, PacketByteBufs.empty());
                 }
             }
         });

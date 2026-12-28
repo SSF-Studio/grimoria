@@ -85,6 +85,9 @@ public final class ModContent {
     public static final Supplier<Item> MAGE_CLOTH = item("mage_cloth", () -> new LoreItem(new Item.Properties()));
     public static final Supplier<Item> WISP_ESSENCE = item("wisp_essence", () -> new LoreItem(new Item.Properties()));
     public static final Supplier<Item> ARCANE_SEAL = item("arcane_seal", () -> new LoreItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final Supplier<Item> BINDING_SEAL = item("binding_seal", () -> new LoreItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final Supplier<Item> LIVING_PAGE = item("living_page", () -> new LoreItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final Supplier<Item> LIVING_INK = item("living_ink", () -> new LoreItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final Supplier<Item> ARCANE_HEART = item("arcane_heart", () -> new LoreItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 
     public static final Supplier<Item> ARCHIVIST_QUILL = relic(RelicType.QUILL);

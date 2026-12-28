@@ -62,6 +62,7 @@ public final class GrimoriaClient {
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(ModKeys.CYCLE_SPELL);
+        event.register(ModKeys.FAMILIAR);
     }
 
     private static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -71,6 +72,11 @@ public final class GrimoriaClient {
         while (ModKeys.CYCLE_SPELL.consumeClick()) {
             if (Minecraft.getInstance().player != null) {
                 ForgeNetwork.sendCycleSpell();
+            }
+        }
+        while (ModKeys.FAMILIAR.consumeClick()) {
+            if (Minecraft.getInstance().player != null) {
+                ForgeNetwork.sendFamiliarKey();
             }
         }
     }
