@@ -43,22 +43,24 @@ public final class ManaHud {
         if (player == null || minecraft.gui.hud.isHidden() || !ClientMana.isKnown()) {
             return;
         }
+        int right = graphics.guiWidth() - MARGIN;
+        FamiliarHud.render(graphics, minecraft.font, right, drawWand(graphics, minecraft, player, right));
+    }
+
+    private static int drawWand(GuiGraphicsExtractor graphics, Minecraft minecraft, Player player, int right) {
         ItemStack wand = heldWand(player);
         if (!(wand.getItem() instanceof WandItem item)) {
-            return;
+            return bottom(graphics, right - MIN_WIDTH);
         }
         List<String> imbued = WandItem.imbuedSpells(wand);
         int width = Math.max(MIN_WIDTH, imbued.size() * SLOT);
-        int right = graphics.guiWidth() - MARGIN;
         int left = right - width;
-        boolean crowded = left < graphics.guiWidth() / 2 + HOTBAR_HALF_WIDTH + 4;
-        int bottom = graphics.guiHeight() - (crowded ? ABOVE_HOTBAR : MARGIN);
-        int barY = bottom - BAR_HEIGHT;
+        int barY = bottom(graphics, left) - BAR_HEIGHT;
         drawBar(graphics, minecraft.font, left, barY, width);
         if (imbued.isEmpty()) {
             Component empty = Component.translatable("hud.grimoria.no_spell");
             graphics.text(minecraft.font, empty, right - minecraft.font.width(empty), barY - 11, TEXT_DIM);
-            return;
+            return barY - 15;
         }
         int selected = WandItem.selectedIndex(wand);
         int slotY = barY - SLOT - 2;
@@ -75,6 +77,12 @@ public final class ManaHud {
         }
         WandItem.selectedSpell(wand).ifPresent(spell -> graphics.text(minecraft.font, spell.displayName(),
                 right - minecraft.font.width(spell.displayName()), slotY - 11, 0xFF000000 | spell.color()));
+        return slotY - 15;
+    }
+
+    private static int bottom(GuiGraphicsExtractor graphics, int left) {
+        boolean crowded = left < graphics.guiWidth() / 2 + HOTBAR_HALF_WIDTH + 4;
+        return graphics.guiHeight() - (crowded ? ABOVE_HOTBAR : MARGIN);
     }
 
     private static void drawSlot(GuiGraphicsExtractor graphics, Spell spell, double costMultiplier, int x, int y, boolean selected, float cooling) {

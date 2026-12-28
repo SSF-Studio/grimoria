@@ -384,4 +384,94 @@ public class GrimoriaGameTests {
     public void schoolIsSaved(GameTestHelper helper) {
         GrimoriaScenarios.schoolIsSaved(helper);
     }
+
+    @GameTest(maxTicks = 200)
+    public void ritualBindsTheWisp(GameTestHelper helper) {
+        FamiliarScenarios.ritualBindsTheWisp(helper);
+    }
+
+    @GameTest(maxTicks = 200)
+    public void ritualBindsTheTome(GameTestHelper helper) {
+        FamiliarScenarios.ritualBindsTheTome(helper);
+    }
+
+    @GameTest(maxTicks = 200)
+    public void ritualBindsTheGolem(GameTestHelper helper) {
+        FamiliarScenarios.ritualBindsTheGolem(helper);
+    }
+
+    @GameTest
+    public void onlyOneFamiliarWalksAtOnce(GameTestHelper helper) {
+        FamiliarScenarios.onlyOneFamiliarWalksAtOnce(helper);
+    }
+
+    @GameTest
+    public void stowedFamiliarKeepsItsWounds(GameTestHelper helper) {
+        FamiliarScenarios.stowedFamiliarKeepsItsWounds(helper);
+    }
+
+    @GameTest(maxTicks = 120)
+    public void wispFamiliarStrikesOnlyMonsters(GameTestHelper helper) {
+        FamiliarScenarios.wispFamiliarStrikesOnlyMonsters(helper);
+    }
+
+    @GameTest(maxTicks = 120)
+    public void masterWispMarksItsTarget(GameTestHelper helper) {
+        FamiliarScenarios.masterWispMarksItsTarget(helper);
+    }
+
+    @GameTest
+    public void tomeFamiliarAddsToTheInkwell(GameTestHelper helper) {
+        FamiliarScenarios.tomeFamiliarAddsToTheInkwell(helper);
+    }
+
+    @GameTest
+    public void masterTomeHalvesOneSpell(GameTestHelper helper) {
+        FamiliarScenarios.masterTomeHalvesOneSpell(helper);
+    }
+
+    @GameTest(maxTicks = 120)
+    public void golemFamiliarDrawsAndSlowsEnemies(GameTestHelper helper) {
+        FamiliarScenarios.golemFamiliarDrawsAndSlowsEnemies(helper);
+    }
+
+    @GameTest(maxTicks = 120)
+    public void golemKillsCountOnce(GameTestHelper helper) {
+        FamiliarScenarios.golemKillsCountOnce(helper);
+    }
+
+    @GameTest
+    public void masterGolemSharesYourDamage(GameTestHelper helper) {
+        FamiliarScenarios.masterGolemSharesYourDamage(helper);
+    }
+
+    @GameTest
+    public void killsRaiseTheFamiliar(GameTestHelper helper) {
+        FamiliarScenarios.killsRaiseTheFamiliar(helper);
+    }
+
+    @GameTest
+    public void fallenFamiliarComesBack(GameTestHelper helper) {
+        FamiliarScenarios.fallenFamiliarComesBack(helper);
+    }
+
+    @GameTest
+    public void familiarIsSafeFromPlayersAndFalls(GameTestHelper helper) {
+        FamiliarScenarios.familiarIsSafeFromPlayersAndFalls(helper);
+    }
+
+    @GameTest
+    public void familiarSpellSpursTheBoundOne(GameTestHelper helper) {
+        FamiliarScenarios.familiarSpellSpursTheBoundOne(helper);
+    }
+
+    @GameTest
+    public void lostFamiliarReturnsToItsOwner(GameTestHelper helper) {
+        FamiliarScenarios.lostFamiliarReturnsToItsOwner(helper);
+    }
+
+    @GameTest
+    public void familiarsAreSaved(GameTestHelper helper) {
+        FamiliarScenarios.familiarsAreSaved(helper);
+    }
 }

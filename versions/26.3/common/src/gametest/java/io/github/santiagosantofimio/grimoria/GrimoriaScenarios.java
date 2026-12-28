@@ -605,7 +605,7 @@ public final class GrimoriaScenarios {
         }
         long recipes = helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
                 .filter(holder -> holder.id().identifier().getNamespace().equals(Constants.MOD_ID)).count();
-        helper.assertTrue(recipes == 49, "expected 49 recipes, got " + recipes);
+        helper.assertTrue(recipes == 50, "expected 50 recipes, got " + recipes);
         helper.succeed();
     }
 

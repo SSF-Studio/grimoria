@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+        " D ",
+        "GEG",
+        " D "
+    ],
+    "key": {
+        "D": "grimoria:arcane_dust",
+        "G": "minecraft:gold_ingot",
+        "E": "grimoria:ether_shard"
+    },
+    "result": {
+        "id": "grimoria:binding_seal",
+        "count": 1
+    }
+}
