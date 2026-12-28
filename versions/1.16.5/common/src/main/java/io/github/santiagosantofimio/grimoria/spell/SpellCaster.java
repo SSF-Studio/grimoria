@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
 import net.minecraft.network.chat.TranslatableComponent;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.item.RelicType;
 import io.github.santiagosantofimio.grimoria.item.Relics;
@@ -46,7 +47,8 @@ public final class SpellCaster {
         SpellStats base = spell.stats();
         SpellStats stats = new SpellStats(base.manaCost(), base.cooldownTicks(), base.power(), base.range() * modifiers.range() * school.range());
         int masteryLevel = book.level(player, spell.id());
-        double cost = stats.manaCost() * tier.costMultiplier() * Mastery.costMultiplier(masteryLevel) * MageGear.costMultiplier(player) * modifiers.cost() * school.cost();
+        double favor = Familiars.costMultiplier(player);
+        double cost = stats.manaCost() * tier.costMultiplier() * Mastery.costMultiplier(masteryLevel) * MageGear.costMultiplier(player) * modifiers.cost() * school.cost() * favor;
         ManaPool pool = ManaStorage.get(level).poolOf(player);
         if (pool.mana() < cost) {
             Feedback.fail(player, new TranslatableComponent("message.grimoria.no_mana", spell.coloredName(), (int) Math.ceil(cost), (int) pool.mana()));
@@ -60,6 +62,9 @@ public final class SpellCaster {
             return FAILED;
         }
         pool.trySpend(cost, level.getGameTime());
+        if (favor < 1.0) {
+            Familiars.spendDiscount(player);
+        }
         int uses = book.addUse(player, spell.id());
         int newLevel = Mastery.levelFor(uses);
         if (newLevel > masteryLevel) {

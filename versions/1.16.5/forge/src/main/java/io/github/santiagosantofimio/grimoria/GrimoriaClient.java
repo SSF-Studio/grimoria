@@ -36,6 +36,7 @@ public final class GrimoriaClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(GrimoriaClient::onClientSetup);
         ClientRegistry.registerKeyBinding(ModKeys.CYCLE_SPELL);
+        ClientRegistry.registerKeyBinding(ModKeys.FAMILIAR);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaClient::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaClient::onLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaClient::onRenderOverlay);
@@ -72,6 +73,11 @@ public final class GrimoriaClient {
         while (ModKeys.CYCLE_SPELL.consumeClick()) {
             if (Minecraft.getInstance().player != null) {
                 ForgeNetwork.sendCycleSpell();
+            }
+        }
+        while (ModKeys.FAMILIAR.consumeClick()) {
+            if (Minecraft.getInstance().player != null) {
+                ForgeNetwork.sendFamiliarKey();
             }
         }
     }

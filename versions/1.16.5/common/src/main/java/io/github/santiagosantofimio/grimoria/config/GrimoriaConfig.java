@@ -1,5 +1,7 @@
 package io.github.santiagosantofimio.grimoria.config;
 
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarLevels;
+import io.github.santiagosantofimio.grimoria.familiar.FamiliarType;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -27,6 +29,8 @@ public final class GrimoriaConfig {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "grimoria.json";
+    private static final int DEFAULT_REVIVE_SECONDS = 60;
+    private static final int DEFAULT_BOOST_SECONDS = 10;
 
     private static volatile GrimoriaConfig current = new GrimoriaConfig(defaultsJson());
 
@@ -44,6 +48,7 @@ public final class GrimoriaConfig {
     private final JsonObject relics;
     private final JsonObject library;
     private final JsonObject archivist;
+    private final JsonObject familiars;
     private final Map<String, SpellStats> spellOverrides = new HashMap<>();
 
     private GrimoriaConfig(JsonObject json) {
@@ -84,6 +89,7 @@ public final class GrimoriaConfig {
         this.relics = object(json, "relics");
         this.library = object(json, "library");
         this.archivist = object(json, "archivist");
+        this.familiars = object(json, "familiars");
         JsonObject spells = json.getAsJsonObject("spells");
         if (spells != null) {
             for (Map.Entry<String, JsonElement> entry : spells.entrySet()) {
@@ -164,6 +170,28 @@ public final class GrimoriaConfig {
 
     public double comboMultiplier(Combos.Kind kind) {
         return nonNegative(object(combos, kind.id()).get("multiplier"), kind.defaultMultiplier());
+    }
+
+    public FamiliarLevels familiarLevels() {
+        int second = (int) positive(familiars.get("levelTwoPoints"), FamiliarLevels.DEFAULT.secondLevelPoints());
+        int third = (int) positive(familiars.get("levelThreePoints"), FamiliarLevels.DEFAULT.thirdLevelPoints());
+        return new FamiliarLevels(second, Math.max(second, third));
+    }
+
+    public int familiarReviveSeconds() {
+        return (int) positive(familiars.get("reviveSeconds"), DEFAULT_REVIVE_SECONDS);
+    }
+
+    public int familiarBoostSeconds() {
+        return (int) nonNegative(familiars.get("spellBoostSeconds"), DEFAULT_BOOST_SECONDS);
+    }
+
+    public double familiar(FamiliarType type, String key) {
+        return nonNegative(object(familiars, type.id()).get(key), type.settings().getOrDefault(key, 0.0));
+    }
+
+    public double familiar(FamiliarType type, String key, int level) {
+        return familiar(type, key + "Level" + level);
     }
 
     public double archivistHealth() {
@@ -379,6 +407,17 @@ public final class GrimoriaConfig {
         archivist.addProperty("mismatchMultiplier", 0.2);
         archivist.addProperty("silenceSeconds", 8);
         root.add("archivist", archivist);
+        JsonObject familiars = new JsonObject();
+        familiars.addProperty("levelTwoPoints", FamiliarLevels.DEFAULT.secondLevelPoints());
+        familiars.addProperty("levelThreePoints", FamiliarLevels.DEFAULT.thirdLevelPoints());
+        familiars.addProperty("reviveSeconds", DEFAULT_REVIVE_SECONDS);
+        familiars.addProperty("spellBoostSeconds", DEFAULT_BOOST_SECONDS);
+        for (FamiliarType type : FamiliarType.ALL) {
+            JsonObject settings = new JsonObject();
+            type.settings().forEach(settings::addProperty);
+            familiars.add(type.id(), settings);
+        }
+        root.add("familiars", familiars);
         JsonObject spells = new JsonObject();
         for (SpellDefaults.Entry entry : SpellDefaults.ALL) {
             JsonObject spell = new JsonObject();

@@ -1,5 +1,9 @@
 package io.github.santiagosantofimio.grimoria.platform;
 
+import io.github.santiagosantofimio.grimoria.network.FamiliarSyncPayload;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.client.ClientFamiliar;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.Constants;
 import io.github.santiagosantofimio.grimoria.client.ClientMana;
 import io.github.santiagosantofimio.grimoria.item.WandItem;
@@ -36,6 +40,22 @@ public class ForgeNetwork implements INetwork {
             });
             context.get().setPacketHandled(true);
         });
+        CHANNEL.registerMessage(2, FamiliarSyncPayload.class, FamiliarSyncPayload::write, FamiliarSyncPayload::read, (payload, context) -> {
+            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientFamiliar.onSync(payload)));
+            context.get().setPacketHandled(true);
+        });
+        CHANNEL.registerMessage(3, FamiliarKeyPayload.class, FamiliarKeyPayload::write, FamiliarKeyPayload::read, (payload, context) -> {
+            context.get().enqueueWork(() -> {
+                if (context.get().getSender() != null) {
+                    Familiars.onKey(context.get().getSender());
+                }
+            });
+            context.get().setPacketHandled(true);
+        });
+    }
+
+    public static void sendFamiliarKey() {
+        CHANNEL.sendToServer(FamiliarKeyPayload.INSTANCE);
     }
 
     public static void sendCycleSpell() {
@@ -44,6 +64,13 @@ public class ForgeNetwork implements INetwork {
 
     @Override
     public void sendManaSync(ServerPlayer player, ManaSyncPayload payload) {
+        if (CHANNEL.isRemotePresent(player.connection.connection)) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), payload);
+        }
+    }
+
+    @Override
+    public void sendFamiliarSync(ServerPlayer player, FamiliarSyncPayload payload) {
         if (CHANNEL.isRemotePresent(player.connection.connection)) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), payload);
         }

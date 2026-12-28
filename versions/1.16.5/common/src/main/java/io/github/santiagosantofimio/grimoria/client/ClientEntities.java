@@ -1,5 +1,6 @@
 package io.github.santiagosantofimio.grimoria.client;
 
+import io.github.santiagosantofimio.grimoria.client.render.FamiliarRenderer;
 import io.github.santiagosantofimio.grimoria.ModContent;
 import io.github.santiagosantofimio.grimoria.ModEntities;
 import io.github.santiagosantofimio.grimoria.client.render.PedestalRenderer;
@@ -42,5 +43,8 @@ public final class ClientEntities {
         sink.accept(ModEntities.WANDERING_TOME.get(), TomeRenderer::new);
         sink.accept(ModEntities.ARCHIVIST.get(), dispatcher -> new VoxelMobRenderer<>(dispatcher, "archivist", 0.8F, VoxelPoses.mage(0.0F)));
         sink.accept(ModEntities.INK_GOLEM.get(), dispatcher -> new VoxelMobRenderer<>(dispatcher, "ink_golem", 0.9F, VoxelPoses.golem()));
+        sink.accept(ModEntities.FAMILIAR_WISP.get(), dispatcher -> new FamiliarRenderer<>(dispatcher, "wisp", 0.12F, VoxelPoses.wisp(), 0.65F, 15));
+        sink.accept(ModEntities.FAMILIAR_TOME.get(), dispatcher -> new FamiliarRenderer<>(dispatcher, "familiar_tome", 0.15F, VoxelPoses.tome(), 0.72F, 12));
+        sink.accept(ModEntities.FAMILIAR_GOLEM.get(), dispatcher -> new FamiliarRenderer<>(dispatcher, "familiar_golem", 0.35F, VoxelPoses.golem(), 0.9F, 0));
     }
 }

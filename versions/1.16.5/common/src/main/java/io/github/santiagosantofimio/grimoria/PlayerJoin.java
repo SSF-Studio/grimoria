@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria;
 
 import net.minecraft.network.chat.TranslatableComponent;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.mana.ManaSync;
 import io.github.santiagosantofimio.grimoria.spell.SpellbookStorage;
@@ -15,6 +16,7 @@ public final class PlayerJoin {
 
     public static void handle(ServerPlayer player) {
         ManaSync.send(player);
+        Familiars.sync(player);
         if (GrimoriaConfig.get().giveGuideOnFirstJoin() && SpellbookStorage.get(player.getLevel()).claimGuide(player)) {
             ItemStack guide = new ItemStack(ModContent.GRIMOIRE.get());
             if (!player.inventory.add(guide)) {

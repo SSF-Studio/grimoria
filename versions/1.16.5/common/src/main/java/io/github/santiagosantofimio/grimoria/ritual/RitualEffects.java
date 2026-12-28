@@ -1,6 +1,8 @@
 package io.github.santiagosantofimio.grimoria.ritual;
 
 import net.minecraft.network.chat.TranslatableComponent;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
+import net.minecraft.server.level.ServerPlayer;
 import io.github.santiagosantofimio.grimoria.ModEntities;
 import io.github.santiagosantofimio.grimoria.block.PedestalBlockEntity;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
@@ -36,7 +38,7 @@ final class RitualEffects {
     private RitualEffects() {
     }
 
-    static Optional<Component> problem(Ritual ritual, ServerLevel level, BlockPos altar, List<PedestalBlockEntity> pedestals) {
+    static Optional<Component> problem(Ritual ritual, ServerLevel level, ServerPlayer player, BlockPos altar, List<PedestalBlockEntity> pedestals) {
         boolean overworld = level.dimension() == Level.OVERWORLD;
         switch (ritual) {
             case SKY:
@@ -51,13 +53,18 @@ final class RitualEffects {
                         ? Optional.empty() : failure("crowded");
             case HARVEST:
                 return youngCrops(level, altar).isEmpty() ? failure("no_crops") : Optional.empty();
+            case BIND_WISP:
+            case BIND_TOME:
+            case BIND_GOLEM:
+                return ritual.familiar().filter(type -> Familiars.isBound(player, type)).isPresent()
+                        ? failure("already_bound") : Optional.empty();
             default:
                 return robe(pedestals).filter(pedestal -> !MageArmorItem.isUpgraded(pedestal.item())).isPresent()
                         ? Optional.empty() : failure("already_woven");
         }
     }
 
-    static void apply(Ritual ritual, ServerLevel level, BlockPos altar, List<PedestalBlockEntity> pedestals) {
+    static void apply(Ritual ritual, ServerLevel level, ServerPlayer player, BlockPos altar, List<PedestalBlockEntity> pedestals) {
         switch (ritual) {
             case SKY:
                 turnWeather(level, GrimoriaConfig.get().ritualValue(ritual, "durationTicks"));
@@ -71,6 +78,11 @@ final class RitualEffects {
                 break;
             case HARVEST:
                 grow(level, altar);
+                break;
+            case BIND_WISP:
+            case BIND_TOME:
+            case BIND_GOLEM:
+                ritual.familiar().ifPresent(type -> Familiars.bind(player, type));
                 break;
             default:
                 robe(pedestals).ifPresent(pedestal -> {

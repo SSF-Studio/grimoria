@@ -1,5 +1,8 @@
 package io.github.santiagosantofimio.grimoria;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.MobCategory;
@@ -24,6 +27,8 @@ public class GrimoriaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         CommonClass.init();
+        ServerPlayNetworking.registerGlobalReceiver(FamiliarKeyPayload.ID, (server, player, handler, buffer, sender) -> server.execute(() -> Familiars.onKey(player)));
+        ServerTickEvents.END_SERVER_TICK.register(Familiars::tick);
         ModWorldgen.etherOre();
         ModWorldgen.ruinedTower();
         ModWorldgen.buriedLibrary();
