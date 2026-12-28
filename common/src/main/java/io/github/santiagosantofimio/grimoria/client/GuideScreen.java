@@ -37,8 +37,8 @@ public class GuideScreen extends Screen implements GuideCanvas {
     private static final int PAGE_Y = 18;
     private static final int TURN_MILLIS = 240;
     private static final double MAX_SCALE = 1.7;
-    private static final List<String> CHAPTERS = List.of("start", "altar", "spells", "wands", "alchemy", "robes", "creatures", "warden");
-    private static final int[] RIBBONS = {0xFF6B3FA0, 0xFF3F6FA0, 0xFF8A3FE6, 0xFFB0552F, 0xFF9C7A2E, 0xFF2F7D6A, 0xFF8E3563, 0xFF3F8A4A, 0xFF8A2F2F};
+    private static final List<String> CHAPTERS = List.of("start", "altar", "spells", "wands", "alchemy", "robes", "creatures", "warden", "familiars");
+    private static final int[] RIBBONS = {0xFF6B3FA0, 0xFF3F6FA0, 0xFF8A3FE6, 0xFFB0552F, 0xFF9C7A2E, 0xFF2F7D6A, 0xFF8E3563, 0xFF3F8A4A, 0xFF8A2F2F, 0xFF2A7F8C};
 
     private record Link(int x, int y, int width, int height, Runnable action) {
     }
@@ -114,7 +114,19 @@ public class GuideScreen extends Screen implements GuideCanvas {
                 pages.addAll(GuidePages.text(font, Component.translatable("guide.grimoria.rituals.title"), "guide.grimoria.rituals.text"));
                 pages.add(GuidePages.recipes("arcane_pedestal"));
                 for (Ritual ritual : Ritual.values()) {
-                    pages.add(GuidePages.ritual(ritual));
+                    if (ritual.familiar().isEmpty()) {
+                        pages.add(GuidePages.ritual(ritual));
+                    }
+                }
+            }
+            case "familiars" -> {
+                pages.addAll(GuidePages.text(font, title, body));
+                pages.add(GuidePages.recipes("binding_seal"));
+                for (Ritual ritual : Ritual.values()) {
+                    ritual.familiar().ifPresent(type -> {
+                        pages.add(GuidePages.ritual(ritual));
+                        pages.add(GuidePages.familiar(type, creature(() -> ModEntities.familiar(type).create(minecraft.level))));
+                    });
                 }
             }
             case "spells" -> {
@@ -152,9 +164,9 @@ public class GuideScreen extends Screen implements GuideCanvas {
                 pages.add(GuidePages.creature("rogue_mage", creature(() -> ModEntities.ROGUE_MAGE.get().create(minecraft.level)), 29.0F, 0.0F,
                         List.of(stack(ModRegistries.ARCANE_DUST), stack(ModContent.MAGE_CLOTH), stack(ModRegistries.SPELL_TOME))));
                 pages.add(GuidePages.creature("wandering_tome", creature(() -> ModEntities.WANDERING_TOME.get().create(minecraft.level)), 42.0F, 0.3F,
-                        List.of(stack(() -> net.minecraft.world.item.Items.BOOK), stack(ModRegistries.ARCANE_DUST))));
+                        List.of(stack(() -> net.minecraft.world.item.Items.BOOK), stack(ModRegistries.ARCANE_DUST), stack(ModContent.LIVING_PAGE))));
                 pages.add(GuidePages.creature("ink_golem", creature(() -> ModEntities.INK_GOLEM.get().create(minecraft.level)), 20.0F, 0.0F,
-                        List.of(stack(() -> net.minecraft.world.item.Items.INK_SAC), stack(ModRegistries.ARCANE_DUST), stack(ModRegistries.ETHER_SHARD))));
+                        List.of(stack(() -> net.minecraft.world.item.Items.INK_SAC), stack(ModRegistries.ARCANE_DUST), stack(ModRegistries.ETHER_SHARD), stack(ModContent.LIVING_INK))));
             }
             default -> {
                 pages.add(GuidePages.creature("grimoire_warden", creature(() -> ModEntities.GRIMOIRE_WARDEN.get().create(minecraft.level)), 17.5F, 0.0F,
@@ -292,11 +304,11 @@ public class GuideScreen extends Screen implements GuideCanvas {
     private void drawRibbons(GuiGraphics graphics) {
         List<Item> icons = List.of(ModContent.GRIMOIRE.get(), ModRegistries.ETHER_SHARD.get(), ModRegistries.ARCANE_ALTAR_ITEM.get(),
                 ModRegistries.SPELL_TOME.get(), ModRegistries.APPRENTICE_WAND.get(), ModContent.MANA_ELIXIR.get(), ModContent.MAGE_ROBE.get(),
-                ModContent.WISP_ESSENCE.get(), ModContent.ARCANE_HEART.get());
+                ModContent.WISP_ESSENCE.get(), ModContent.ARCANE_HEART.get(), ModContent.BINDING_SEAL.get());
         int selected = currentChapter() + 1;
         for (int i = 0; i < icons.size(); i++) {
             boolean left = i < 5;
-            int x = left ? 30 + i * 24 : 174 + (i - 5) * 28;
+            int x = left ? 30 + i * 24 : 172 + (i - 5) * 25;
             boolean hovered = hovering(x, -TABS_HEIGHT, 22, TABS_HEIGHT + 6);
             int y = i == selected ? -18 : hovered ? -15 : -11;
             graphics.fill(x, y, x + 22, 14, 0xFF1A1024);

@@ -590,7 +590,7 @@ public final class GrimoriaScenarios {
             helper.assertTrue(helper.getLevel().getServer().reloadableRegistries().getLootTable(key) != LootTable.EMPTY, "missing loot table " + table);
         }
         long recipes = helper.getLevel().getRecipeManager().getRecipeIds().filter(id -> id.getNamespace().equals(Constants.MOD_ID)).count();
-        helper.assertTrue(recipes == 49, "expected 49 recipes, got " + recipes);
+        helper.assertTrue(recipes == 50, "expected 50 recipes, got " + recipes);
         helper.succeed();
     }
 

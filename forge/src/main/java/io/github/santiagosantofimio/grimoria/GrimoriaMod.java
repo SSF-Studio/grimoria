@@ -1,5 +1,7 @@
 package io.github.santiagosantofimio.grimoria;
 
+import net.minecraftforge.event.TickEvent;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
@@ -31,6 +33,7 @@ public class GrimoriaMod {
         MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onPlayerLoggedIn);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onLootTableLoad);
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent.Post event) -> Familiars.tick(event.getServer()));
         if (FMLEnvironment.dist == Dist.CLIENT) {
             GrimoriaClient.init(modBus);
         }

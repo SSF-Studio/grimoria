@@ -388,4 +388,94 @@ public class GrimoriaGameTests {
     public static void schoolIsSaved(GameTestHelper helper) {
         GrimoriaScenarios.schoolIsSaved(helper);
     }
+
+    @GameTest(template = "empty", batch = "familiars", timeoutTicks = 200)
+    public static void ritualBindsTheWisp(GameTestHelper helper) {
+        FamiliarScenarios.ritualBindsTheWisp(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars", timeoutTicks = 200)
+    public static void ritualBindsTheTome(GameTestHelper helper) {
+        FamiliarScenarios.ritualBindsTheTome(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars", timeoutTicks = 200)
+    public static void ritualBindsTheGolem(GameTestHelper helper) {
+        FamiliarScenarios.ritualBindsTheGolem(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void onlyOneFamiliarWalksAtOnce(GameTestHelper helper) {
+        FamiliarScenarios.onlyOneFamiliarWalksAtOnce(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void stowedFamiliarKeepsItsWounds(GameTestHelper helper) {
+        FamiliarScenarios.stowedFamiliarKeepsItsWounds(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiar_wisp")
+    public static void wispFamiliarStrikesOnlyMonsters(GameTestHelper helper) {
+        FamiliarScenarios.wispFamiliarStrikesOnlyMonsters(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiar_marks")
+    public static void masterWispMarksItsTarget(GameTestHelper helper) {
+        FamiliarScenarios.masterWispMarksItsTarget(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void tomeFamiliarAddsToTheInkwell(GameTestHelper helper) {
+        FamiliarScenarios.tomeFamiliarAddsToTheInkwell(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void masterTomeHalvesOneSpell(GameTestHelper helper) {
+        FamiliarScenarios.masterTomeHalvesOneSpell(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiar_golem")
+    public static void golemFamiliarDrawsAndSlowsEnemies(GameTestHelper helper) {
+        FamiliarScenarios.golemFamiliarDrawsAndSlowsEnemies(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiar_kills")
+    public static void golemKillsCountOnce(GameTestHelper helper) {
+        FamiliarScenarios.golemKillsCountOnce(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void masterGolemSharesYourDamage(GameTestHelper helper) {
+        FamiliarScenarios.masterGolemSharesYourDamage(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void killsRaiseTheFamiliar(GameTestHelper helper) {
+        FamiliarScenarios.killsRaiseTheFamiliar(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void fallenFamiliarComesBack(GameTestHelper helper) {
+        FamiliarScenarios.fallenFamiliarComesBack(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void familiarIsSafeFromPlayersAndFalls(GameTestHelper helper) {
+        FamiliarScenarios.familiarIsSafeFromPlayersAndFalls(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void familiarSpellSpursTheBoundOne(GameTestHelper helper) {
+        FamiliarScenarios.familiarSpellSpursTheBoundOne(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void lostFamiliarReturnsToItsOwner(GameTestHelper helper) {
+        FamiliarScenarios.lostFamiliarReturnsToItsOwner(helper);
+    }
+
+    @GameTest(template = "empty", batch = "familiars")
+    public static void familiarsAreSaved(GameTestHelper helper) {
+        FamiliarScenarios.familiarsAreSaved(helper);
+    }
 }
