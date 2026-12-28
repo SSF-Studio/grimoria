@@ -109,6 +109,16 @@ Sharing the mod, reporting bugs and suggesting spells on Discord helps just as m
 
 Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, combos, cuatro varitas, un altar arcano, cinco rituales, cuatro núcleos de varita, un grimorio ilustrado, criaturas, torres en ruinas, una biblioteca enterrada, cuatro reliquias y dos jefes. El mod se ve en español si tu juego está en español.
 
+## Version 1.4.3 changelog
+
+- Fixed Grimoria creatures appearing nearly invisible with Sodium on Minecraft 1.21.11 and 26.x.
+- Fixed the game not starting with Grimoria on Fabric for Minecraft 26.4.1.
+
+---
+
+- Corregida la invisibilidad de las criaturas de Grimoria con Sodium en Minecraft 1.21.11 y 26.x.
+- Corregido el error que impedía iniciar el juego con Grimoria en Fabric para Minecraft 26.4.1.
+
 ## Version 1.4.2 changelog
 
 - New icons for the four relics: Archivist's Quill, Lens of Truth, Silver Bookmark and Bottomless Inkwell.

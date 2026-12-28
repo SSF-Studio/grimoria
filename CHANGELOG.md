@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.3
+
+### Arreglos
+
+- Corregida la invisibilidad de las criaturas de Grimoria con Sodium en Minecraft 1.21.11 y 26.x.
+- El mod abre con Fabric en Minecraft 26.4.1. Antes el juego se detenía con un error al iniciar.
+
 ## 1.4.2
 
 ### Cambios
