@@ -1,5 +1,8 @@
 package io.github.santiagosantofimio.grimoria;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.MobCategory;
@@ -25,6 +28,8 @@ public class GrimoriaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         CommonClass.init();
+        ServerPlayNetworking.registerGlobalReceiver(FamiliarKeyPayload.ID, (server, player, handler, buffer, sender) -> server.execute(() -> Familiars.onKey(player)));
+        ServerTickEvents.END_SERVER_TICK.register(Familiars::tick);
         ServerPlayNetworking.registerGlobalReceiver(CycleSpellPayload.ID, (server, player, handler, buffer, sender) -> server.execute(() -> WandItem.cycleHeld(player)));
         CommandRegistrationCallback.EVENT.register((dispatcher, dedicated) -> GrimoriaCommands.register(dispatcher));
         LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, source) -> {

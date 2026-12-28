@@ -100,7 +100,7 @@ public final class Rituals {
         }
         ManaPool pool = ManaStorage.get(level).poolOf(player);
         pool.trySpend(GrimoriaConfig.get().ritualManaCost(ritual), level.getGameTime());
-        RitualEffects.apply(ritual, level, altar, pedestals);
+        RitualEffects.apply(ritual, level, player, altar, pedestals);
         consume(ritual, pedestals);
         ManaSync.send(player, pool);
         Feedback.success(player, new TranslatableComponent("message.grimoria.ritual.done", new TranslatableComponent("ritual.grimoria." + ritual.id())));
@@ -114,7 +114,7 @@ public final class Rituals {
         if (!config.ritualEnabled(ritual)) {
             return Optional.of(new TranslatableComponent("message.grimoria.ritual.disabled"));
         }
-        Optional<Component> problem = RitualEffects.problem(ritual, level, altar, pedestals);
+        Optional<Component> problem = RitualEffects.problem(ritual, level, player, altar, pedestals);
         if (problem.isPresent()) {
             return problem;
         }

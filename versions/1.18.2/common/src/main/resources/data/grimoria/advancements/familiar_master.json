@@ -1,0 +1,23 @@
+{
+    "display": {
+        "icon": {
+            "item": "grimoria:living_ink"
+        },
+        "title": {
+            "translate": "advancements.grimoria.familiar_master.title"
+        },
+        "description": {
+            "translate": "advancements.grimoria.familiar_master.description"
+        },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "performed": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "parent": "grimoria:familiar"
+}

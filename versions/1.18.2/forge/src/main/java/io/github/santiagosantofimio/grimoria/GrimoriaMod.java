@@ -1,5 +1,8 @@
 package io.github.santiagosantofimio.grimoria;
 
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.server.ServerLifecycleHooks;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraft.world.entity.EntityType;
@@ -50,6 +53,7 @@ public class GrimoriaMod {
         MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onPlayerLoggedIn);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onLootTableLoad);
+        MinecraftForge.EVENT_BUS.addListener(GrimoriaMod::onServerTick);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             GrimoriaClient.init(modBus);
         }
@@ -83,6 +87,12 @@ public class GrimoriaMod {
     private static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             PlayerJoin.handle(player);
+        }
+    }
+
+    private static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) {
+            Familiars.tick(ServerLifecycleHooks.getCurrentServer());
         }
     }
 

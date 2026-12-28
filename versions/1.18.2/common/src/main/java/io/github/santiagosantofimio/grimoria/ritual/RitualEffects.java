@@ -1,6 +1,8 @@
 package io.github.santiagosantofimio.grimoria.ritual;
 
 import net.minecraft.network.chat.TranslatableComponent;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
+import net.minecraft.server.level.ServerPlayer;
 import io.github.santiagosantofimio.grimoria.ModEntities;
 import io.github.santiagosantofimio.grimoria.block.PedestalBlockEntity;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
@@ -36,7 +38,7 @@ final class RitualEffects {
     private RitualEffects() {
     }
 
-    static Optional<Component> problem(Ritual ritual, ServerLevel level, BlockPos altar, List<PedestalBlockEntity> pedestals) {
+    static Optional<Component> problem(Ritual ritual, ServerLevel level, ServerPlayer player, BlockPos altar, List<PedestalBlockEntity> pedestals) {
         boolean overworld = level.dimension() == Level.OVERWORLD;
         return switch (ritual) {
             case SKY -> overworld ? Optional.empty() : failure("no_sky");
@@ -46,10 +48,12 @@ final class RitualEffects {
             case HARVEST -> youngCrops(level, altar).isEmpty() ? failure("no_crops") : Optional.empty();
             case WEAVE -> robe(pedestals).filter(pedestal -> !MageArmorItem.isUpgraded(pedestal.item())).isPresent()
                     ? Optional.empty() : failure("already_woven");
+            case BIND_WISP, BIND_TOME, BIND_GOLEM -> ritual.familiar().filter(type -> Familiars.isBound(player, type)).isPresent()
+                    ? failure("already_bound") : Optional.empty();
         };
     }
 
-    static void apply(Ritual ritual, ServerLevel level, BlockPos altar, List<PedestalBlockEntity> pedestals) {
+    static void apply(Ritual ritual, ServerLevel level, ServerPlayer player, BlockPos altar, List<PedestalBlockEntity> pedestals) {
         switch (ritual) {
             case SKY -> turnWeather(level, GrimoriaConfig.get().ritualValue(ritual, "durationTicks"));
             case DAWN -> {
@@ -63,6 +67,7 @@ final class RitualEffects {
                 StackData.setUpgraded(woven);
                 pedestal.setItem(woven);
             });
+            case BIND_WISP, BIND_TOME, BIND_GOLEM -> ritual.familiar().ifPresent(type -> Familiars.bind(player, type));
         }
     }
 

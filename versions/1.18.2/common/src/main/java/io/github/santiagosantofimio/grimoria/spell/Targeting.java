@@ -1,5 +1,6 @@
 package io.github.santiagosantofimio.grimoria.spell;
 
+import io.github.santiagosantofimio.grimoria.entity.Familiar;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,6 +19,9 @@ public final class Targeting {
         }
         if (target instanceof Wisp wisp && wisp.isFamiliar()) {
             return !wisp.isOwnedBy(caster.getUUID()) && GrimoriaConfig.get().spellsDamagePlayers();
+        }
+        if (target instanceof Familiar familiar) {
+            return !familiar.isOwnedBy(caster.getUUID()) && GrimoriaConfig.get().spellsDamagePlayers();
         }
         if (target instanceof Player other) {
             return GrimoriaConfig.get().spellsDamagePlayers() && caster.canHarmPlayer(other);
