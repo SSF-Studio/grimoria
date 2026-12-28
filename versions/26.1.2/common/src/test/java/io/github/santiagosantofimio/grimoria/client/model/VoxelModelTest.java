@@ -22,19 +22,19 @@ class VoxelModelTest {
     private static final int COLOR = 0x80402010;
 
     @ParameterizedTest
-    @ValueSource(strings = {"wisp", "rogue_mage", "grimoire_warden", "wandering_tome", "ink_golem", "archivist"})
+    @ValueSource(strings = {"wisp", "rogue_mage", "grimoire_warden", "wandering_tome", "ink_golem", "archivist", "familiar_tome", "familiar_golem"})
     void bodyDrawsEveryQuadInPlace(String name) {
         assertDrawsMesh(VoxelMesh.load(name), false);
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"wisp", "rogue_mage", "grimoire_warden", "wandering_tome", "ink_golem", "archivist"})
+    @ValueSource(strings = {"wisp", "rogue_mage", "grimoire_warden", "wandering_tome", "ink_golem", "archivist", "familiar_tome", "familiar_golem"})
     void glowDrawsOnlyGlowingQuadsInPlace(String name) {
         assertDrawsMesh(VoxelMesh.load(name), true);
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"wisp", "rogue_mage", "grimoire_warden", "wandering_tome", "ink_golem", "archivist"})
+    @ValueSource(strings = {"wisp", "rogue_mage", "grimoire_warden", "wandering_tome", "ink_golem", "archivist", "familiar_tome", "familiar_golem"})
     void geometryNeverDependsOnVanillaCubeFaces(String name) {
         VoxelModel model = VoxelModel.of(VoxelMesh.load(name), VoxelModelTest::still, false);
 

@@ -1,6 +1,7 @@
 package io.github.santiagosantofimio.grimoria;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -55,6 +56,7 @@ public class GrimoriaClient {
         @SubscribeEvent
         public static void registerKeys(RegisterKeyMappingsEvent event) {
             event.register(ModKeys.CYCLE_SPELL);
+            event.register(ModKeys.FAMILIAR);
         }
 
         @SubscribeEvent
@@ -68,6 +70,11 @@ public class GrimoriaClient {
         while (ModKeys.CYCLE_SPELL.consumeClick()) {
             if (Minecraft.getInstance().player != null) {
                 ClientPacketDistributor.sendToServer(CycleSpellPayload.INSTANCE);
+            }
+        }
+        while (ModKeys.FAMILIAR.consumeClick()) {
+            if (Minecraft.getInstance().player != null) {
+                ClientPacketDistributor.sendToServer(FamiliarKeyPayload.INSTANCE);
             }
         }
     }

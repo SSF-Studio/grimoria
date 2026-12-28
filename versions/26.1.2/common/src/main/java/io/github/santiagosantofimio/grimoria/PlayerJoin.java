@@ -1,5 +1,6 @@
 package io.github.santiagosantofimio.grimoria;
 
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.config.GrimoriaConfig;
 import io.github.santiagosantofimio.grimoria.mana.ManaSync;
 import io.github.santiagosantofimio.grimoria.spell.SpellbookStorage;
@@ -14,6 +15,7 @@ public final class PlayerJoin {
 
     public static void handle(ServerPlayer player) {
         ManaSync.send(player);
+        Familiars.sync(player);
         if (GrimoriaConfig.get().giveGuideOnFirstJoin() && SpellbookStorage.get(player.level()).claimGuide(player)) {
             ItemStack guide = new ItemStack(ModContent.GRIMOIRE.get());
             if (!player.getInventory().add(guide)) {

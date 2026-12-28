@@ -1,5 +1,10 @@
 package io.github.santiagosantofimio.grimoria;
 
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import io.github.santiagosantofimio.grimoria.network.FamiliarSyncPayload;
+import io.github.santiagosantofimio.grimoria.network.FamiliarKeyPayload;
+import io.github.santiagosantofimio.grimoria.client.ClientFamiliar;
+import io.github.santiagosantofimio.grimoria.familiar.Familiars;
 import io.github.santiagosantofimio.grimoria.entity.Wisp;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -33,6 +38,7 @@ public class GrimoriaMod {
         NeoForge.EVENT_BUS.addListener(GrimoriaMod::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(GrimoriaMod::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(GrimoriaMod::onLootTableLoad);
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> Familiars.tick(event.getServer()));
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {
@@ -52,6 +58,13 @@ public class GrimoriaMod {
         });
         event.registrar("1").optional().playToClient(ManaSyncPayload.TYPE, ManaSyncPayload.CODEC,
                 (payload, context) -> ClientMana.onSync(payload));
+        event.registrar("1").optional().playToServer(FamiliarKeyPayload.TYPE, FamiliarKeyPayload.CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player) {
+                Familiars.onKey(player);
+            }
+        });
+        event.registrar("1").optional().playToClient(FamiliarSyncPayload.TYPE, FamiliarSyncPayload.CODEC,
+                (payload, context) -> ClientFamiliar.onSync(payload));
     }
 
     private static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
