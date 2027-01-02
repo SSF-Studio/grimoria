@@ -122,6 +122,8 @@ Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, com
 - Two advancements, `/grimoria familiar` and a `familiars` config section.
 - Fixed the eyes and glowing details of the Wandering Tome, Ink Golem and Archivist looking dull on Minecraft 1.21.11, 26.1.2, 26.3 and 26.4.
 - Fixed loot from the library and its creatures ignoring its amounts and drop chances on Minecraft 26.3 and 26.4.
+- Fixed both open Grimoire pages showing the same creature on Forge for Minecraft 1.21.11, 26.1.2, 26.3 and 26.4.
+- Fixed HUD shading for unselected, unaffordable and cooling spells and the resting familiar with ImmediatelyFast on Minecraft 1.21.1.
 
 ---
 
@@ -130,6 +132,8 @@ Grimoria trae magia a tu mundo: dieciséis hechizos, tres escuelas de magia, com
 - Dos logros, `/grimoria familiar` y sección `familiars` en la configuración.
 - Corregidos los ojos y detalles brillantes del Tomo errante, el Gólem de tinta y el Archivista, que se veían apagados en Minecraft 1.21.11, 26.1.2, 26.3 y 26.4.
 - Corregido el botín de la biblioteca y sus criaturas, que ignoraba cantidades y probabilidades en Minecraft 26.3 y 26.4.
+- Corregidas las dos páginas abiertas del Grimorio, que mostraban la misma criatura en Forge para Minecraft 1.21.11, 26.1.2, 26.3 y 26.4.
+- Corregido el sombreado del HUD en hechizos sin elegir, sin maná o enfriándose y en el familiar en reposo, con ImmediatelyFast en Minecraft 1.21.1.
 
 ## Version 1.4.3 changelog
 

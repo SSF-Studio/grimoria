@@ -14,6 +14,8 @@
 
 - Los ojos y los detalles brillantes del Tomo errante, el Gólem de tinta y el Archivista brillan en Minecraft 1.21.11, 26.1.2, 26.3 y 26.4. Antes se veían apagados.
 - En Minecraft 26.3 y 26.4, el botín de la biblioteca, el Tomo errante, el Gólem de tinta y el Archivista respeta sus cantidades y probabilidades. Antes el juego las ignoraba.
+- En Forge para Minecraft 1.21.11, 26.1.2, 26.3 y 26.4, cada página del Grimorio muestra su criatura. Antes las dos páginas abiertas mostraban la misma.
+- Con ImmediatelyFast en Minecraft 1.21.1, el HUD vuelve a oscurecer los hechizos sin elegir, los que no puedes pagar, los que se enfrían y el familiar en reposo.
 
 ## 1.4.3
 
