@@ -91,6 +91,7 @@ public final class ManaHud {
             graphics.renderOutline(x, y, SLOT, SLOT, 0xFF000000 | spell.color());
         }
         SpellIcons.draw(graphics, spell, x + 2, y + 2);
+        graphics.flush();
         double cost = ClientMana.cost(Spells.indexOf(spell.id())) * costMultiplier;
         if (ClientMana.current() < cost) {
             graphics.fill(x + 2, y + 2, x + SLOT - 2, y + SLOT - 2, 0xA0801828);

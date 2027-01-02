@@ -31,6 +31,7 @@ public final class FamiliarHud {
         graphics.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, PANEL);
         graphics.renderOutline(x, y, SLOT, SLOT, resting > 0 ? TEXT_DIM : color);
         graphics.blit(Constants.id("textures/gui/familiar/" + type.id() + ".png"), x + 2, y + 2, 16, 16, 0.0F, 0.0F, 32, 32, 32, 32);
+        graphics.flush();
         int textRight = x - GAP;
         if (resting > 0) {
             graphics.fill(x + 2, y + 2, x + SLOT - 2, y + SLOT - 2, SHADE);
