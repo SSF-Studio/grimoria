@@ -13,9 +13,12 @@ import io.github.santiagosantofimio.grimoria.client.AltarScreen;
 import io.github.santiagosantofimio.grimoria.client.ClientMana;
 import io.github.santiagosantofimio.grimoria.client.ManaHud;
 import io.github.santiagosantofimio.grimoria.client.ModKeys;
+import io.github.santiagosantofimio.grimoria.client.RightPageCreatureRenderer;
+import io.github.santiagosantofimio.grimoria.client.guide.GuidePages;
 import io.github.santiagosantofimio.grimoria.platform.ForgeNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RegisterPictureInPictureRendererEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -33,6 +36,8 @@ public final class GrimoriaClient {
         FMLClientSetupEvent.getBus(modBus).addListener(GrimoriaClient::onClientSetup);
         RegisterKeyMappingsEvent.BUS.addListener(GrimoriaClient::registerKeys);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(GrimoriaClient::registerRenderers);
+        RegisterPictureInPictureRendererEvent.BUS.addListener(GrimoriaClient::registerCreatureRenderer);
+        GuidePages.paintCreaturesWith(RightPageCreatureRenderer::paint);
         TickEvent.ClientTickEvent.Post.BUS.addListener(GrimoriaClient::onClientTick);
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(GrimoriaClient::onLoggedOut);
     }
@@ -58,6 +63,10 @@ public final class GrimoriaClient {
                     event.registerEntityRenderer(type, provider);
                 }
             });
+    }
+
+    private static void registerCreatureRenderer(RegisterPictureInPictureRendererEvent event) {
+        event.register(new RightPageCreatureRenderer(Minecraft.getInstance().getEntityRenderDispatcher()));
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
