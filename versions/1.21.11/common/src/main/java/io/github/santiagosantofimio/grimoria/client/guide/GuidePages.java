@@ -42,7 +42,14 @@ public final class GuidePages {
     private static final int TEXT_TOP = 18;
     private static final int LINES_PER_PAGE = 14;
 
+    private static CreaturePainter creaturePainter = (graphics, state, scale, offset, rotation, left, top, right, bottom) ->
+            graphics.submitEntityRenderState(state, scale, offset, rotation, null, left, top, right, bottom);
+
     private GuidePages() {
+    }
+
+    public static void paintCreaturesWith(CreaturePainter painter) {
+        creaturePainter = painter;
     }
 
     private static void centered(GuiGraphics graphics, Font font, Component text, int x, int y, int color) {
@@ -349,7 +356,7 @@ public final class GuidePages {
         state.shadowPieces.clear();
         state.outlineColor = 0;
         Vector3f offset = new Vector3f(0.0F, (feet - (top + bottom) / 2.0F) / scale - rise, 0.0F);
-        graphics.submitEntityRenderState(state, scale * canvas.zoom(), offset, upright, null,
+        creaturePainter.paint(graphics, state, scale * canvas.zoom(), offset, upright,
                 canvas.screenX(middle - 58), canvas.screenY(top), canvas.screenX(middle + 58), canvas.screenY(bottom));
     }
 
