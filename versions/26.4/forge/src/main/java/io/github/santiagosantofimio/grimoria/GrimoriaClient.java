@@ -16,9 +16,12 @@ import io.github.santiagosantofimio.grimoria.client.AltarScreen;
 import io.github.santiagosantofimio.grimoria.client.ClientMana;
 import io.github.santiagosantofimio.grimoria.client.ManaHud;
 import io.github.santiagosantofimio.grimoria.client.ModKeys;
+import io.github.santiagosantofimio.grimoria.client.RightPageCreatureRenderer;
+import io.github.santiagosantofimio.grimoria.client.guide.GuidePages;
 import io.github.santiagosantofimio.grimoria.platform.ForgeNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RegisterPictureInPictureRendererEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -34,6 +37,8 @@ public final class GrimoriaClient {
         AddGuiOverlayLayersEvent.BUS.addListener(GrimoriaClient::addOverlayLayers);
         RegisterEvent.getBus(modBus).addListener(GrimoriaClient::registerClientEntries);
         RegisterKeyMappingsEvent.BUS.addListener(GrimoriaClient::registerKeys);
+        RegisterPictureInPictureRendererEvent.BUS.addListener(GrimoriaClient::registerCreatureRenderer);
+        GuidePages.paintCreaturesWith(RightPageCreatureRenderer::paint);
         TickEvent.ClientTickEvent.Post.BUS.addListener(GrimoriaClient::onClientTick);
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(GrimoriaClient::onLoggedOut);
     }
@@ -43,20 +48,24 @@ public final class GrimoriaClient {
     }
 
     private static void registerClientEntries(RegisterEvent event) {
-        event.register(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(ModRegistries.ALTAR_MENU.get()),
-                () -> (MenuScreens.ScreenConstructor<AltarMenu, AltarScreen>) AltarScreen::new);
-        ClientEntities.blockRenderers(new ClientEntities.BlockRendererSink() {
+        event.register(ClientRegistries.MENU_SCREEN, helper ->
+                helper.register(BuiltInRegistries.MENU.getKey(ModRegistries.ALTAR_MENU.get()), (MenuScreens.ScreenConstructor<AltarMenu, AltarScreen>) AltarScreen::new));
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> ClientEntities.blockRenderers(new ClientEntities.BlockRendererSink() {
             @Override
             public <T extends BlockEntity, S extends BlockEntityRenderState> void accept(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
-                event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), () -> provider);
+                helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
             }
-        });
-        ClientEntities.renderers(new ClientEntities.RendererSink() {
+        }));
+        event.register(ClientRegistries.ENTITY_RENDERER, helper -> ClientEntities.renderers(new ClientEntities.RendererSink() {
             @Override
             public <T extends Entity> void accept(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-                event.register(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), () -> provider);
+                helper.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
             }
-        });
+        }));
+    }
+
+    private static void registerCreatureRenderer(RegisterPictureInPictureRendererEvent event) {
+        event.register(new RightPageCreatureRenderer(Minecraft.getInstance().getEntityRenderDispatcher()));
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
